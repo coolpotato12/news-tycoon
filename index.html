@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>뉴스 기반 모의경영 대회 — 데모</title>
+<style>
+  :root {
+    --bg: #f5f3ee; --card: #ffffff; --ink: #1d1d1f; --muted: #6b6b70; --line: #e3e0d8;
+    --accent: #0b5fff; --good: #1a8a4a; --bad: #c8372d; --warn: #b7791f; --chip: #efece4;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+  header { background: var(--ink); color: #fff; padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; }
+  header h1 { font-size: 17px; margin: 0; font-weight: 700; letter-spacing: -0.2px; }
+  header .stat { font-size: 13px; opacity: .85; }
+  header .stat b { font-size: 16px; opacity: 1; margin-left: 4px; }
+  main { max-width: 1120px; margin: 0 auto; padding: 20px; display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+  h2 { font-size: 15px; margin: 0 0 10px; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+  .intro { grid-column: 1 / -1; font-size: 14px; color: var(--muted); }
+  .intro b { color: var(--ink); }
+  .news { border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin-bottom: 12px; background: #fcfbf8; }
+  .news .meta { font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 12px; margin-bottom: 6px; }
+  .news .meta code { background: var(--chip); padding: 0 5px; border-radius: 4px; font-size: 11.5px; }
+  .news h3 { font-size: 15px; margin: 0 0 6px; }
+  .news p { font-size: 13.5px; margin: 0 0 10px; }
+  .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  button { font: inherit; font-size: 13px; border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+  button:hover { border-color: #b9b5aa; }
+  button.sel-real { background: #e6f4ec; border-color: var(--good); color: var(--good); font-weight: 600; }
+  button.sel-fake { background: #fbe9e7; border-color: var(--bad); color: var(--bad); font-weight: 600; }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; padding: 10px 16px; font-size: 14px; }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  .verdict { font-size: 12.5px; margin-top: 8px; padding: 8px 10px; border-radius: 8px; }
+  .verdict.real { background: #e6f4ec; color: #145c34; }
+  .verdict.fake { background: #fbe9e7; color: #8e261f; }
+  label { display: block; font-size: 13px; font-weight: 600; margin: 14px 0 4px; }
+  label span { font-weight: 400; color: var(--muted); }
+  input[type=range] { width: 100%; }
+  input[type=number] { width: 100%; padding: 7px 9px; font: inherit; border: 1px solid var(--line); border-radius: 8px; }
+  .val { font-variant-numeric: tabular-nums; font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+  td, th { padding: 5px 4px; border-bottom: 1px solid var(--line); text-align: right; }
+  td:first-child, th:first-child { text-align: left; }
+  .preview { margin-top: 14px; background: var(--chip); border-radius: 8px; padding: 10px 12px; font-size: 13px; }
+  .pos { color: var(--good); } .neg { color: var(--bad); }
+  .result { grid-column: 1 / -1; }
+  .hidden { display: none !important; }
+  .tag { display: inline-block; font-size: 11.5px; padding: 1px 7px; border-radius: 999px; font-weight: 600; }
+  .tag.real { background: #e6f4ec; color: var(--good); } .tag.fake { background: #fbe9e7; color: var(--bad); }
+  .big { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; }
+  .small { font-size: 12px; color: var(--muted); }
+  .err { color: var(--bad); font-size: 12.5px; margin-top: 6px; }
+  footer { text-align: center; font-size: 12px; color: var(--muted); padding: 10px 20px 30px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>📰 뉴스 기반 모의경영 대회 <span style="font-weight:400;opacity:.7">· 데모</span></h1>
+  <div class="stat">분기<b id="hRound">1 / 6</b></div>
+  <div class="stat">보유 현금<b id="hCash"></b></div>
+  <div class="stat">재고<b id="hInv"></b></div>
+  <div class="stat">팩트체크 토큰<b id="hTok"></b></div>
+  <div class="stat">판별 점수<b id="hJudge"></b></div>
+</header>
+
+<main id="game">
+  <div class="intro panel">
+    가상 기업 <b>'온기텀블러'</b>의 경영진이 되어 6분기 동안 회사를 운영합니다. 매 분기 뉴스 3건이 나오며, <b>일부는 AI로 만든 가짜뉴스</b>입니다.
+    진짜 뉴스만 실제 시장(수요·원가)에 영향을 줍니다. 각 뉴스를 <b>진짜/가짜로 판정</b>하고(맞히면 +20만 원, 틀리면 −20만 원), 필요하면 <b>팩트체크 토큰</b>(게임 전체 3개)으로 진위를 확인한 뒤,
+    가격·생산량·마케팅비를 정해 분기를 마감하세요. 최종 점수 = <b>기업가치(현금 + 재고 평가액) + 판별 점수</b>.
+  </div>
+
+  <section class="panel">
+    <h2 id="newsTitle">이번 분기 뉴스</h2>
+    <div id="newsList"></div>
+  </section>
+
+  <section class="panel">
+    <h2>경영 의사결정</h2>
+    <label>판매 가격 <span>(15,000~35,000원)</span> · <span class="val" id="vPrice"></span></label>
+    <input type="range" id="price" min="15000" max="35000" step="1000" value="25000">
+    <label>생산량 <span>(개, 이번 분기 원가로 생산)</span></label>
+    <input type="number" id="prod" min="0" max="4000" step="50" value="1000">
+    <label>마케팅비 <span>(0~500만 원)</span> · <span class="val" id="vMkt"></span></label>
+    <input type="range" id="mkt" min="0" max="500" step="10" value="100">
+    <div class="preview" id="preview"></div>
+    <div class="err" id="err"></div>
+    <div style="margin-top:14px"><button class="primary" id="closeBtn">분기 마감 →</button></div>
+    <p class="small" style="margin-top:12px">참고: 기준 시장은 가격 25,000원일 때 분기 수요 약 1,000개, 기본 생산원가 개당 10,000원입니다. 팔리지 않은 재고는 다음 분기로 넘어가며, 보관비(개당 1,000원)가 듭니다.</p>
+  </section>
+
+  <section class="panel result hidden" id="resultPanel"></section>
+</main>
+
+<footer>정보시스템학과 학생회 신규 행사 기획안 첨부 데모 · 등장하는 기업·인물·언론사는 모두 가상입니다.</footer>
+
+<script>
+// ===== 시나리오: 모든 팀이 같은 뉴스를 받아 공정하게 경쟁 =====
+// real: 진짜 여부, d: 수요 배수, c: 원가 배수 (가짜뉴스는 실제 영향 없음)
+const SCENARIO = [
+  { name: "1분기", news: [
+    { real: true, d: 1.15, c: 1, src: "한빛경제신문", by: "김서윤 기자", time: "2027.01.06 09:12", url: "hanbitnews.com/eco/2701",
+      title: "다회용 컵 할인 제도 전국 확대… 친환경 소비 늘 듯",
+      body: "환경부(가상)가 카페 다회용 컵 할인 제도를 전국으로 확대한다고 공식 브리핑에서 밝혔다. 업계는 텀블러 수요 증가를 예상한다.",
+      why: "공식 브리핑·기자 실명·정상 도메인. 여러 매체 동시 보도." },
+    { real: true, d: 1, c: 0.95, src: "산업일보", by: "박도현 기자", time: "2027.01.08 14:30", url: "sanupilbo.kr/2701-08",
+      title: "알루미늄·스테인리스 원자재 가격 안정세",
+      body: "국제 원자재 시세가 3개월째 하락 안정세를 보이며 금속 소비재 생산원가 부담이 줄어들 전망이다.",
+      why: "구체적 기간·출처 명시, 다른 통계와 일치." },
+    { real: false, d: 1, c: 1, src: "SNS 캡처 이미지", by: "작성자 미상", time: "날짜 없음", url: "(링크 없음)",
+      title: "[단독] 경쟁사 '써모라인' 다음 달 파산 확정!!",
+      body: "내부자 제보에 따르면 써모라인이 다음 달 파산이 '확정'됐다고 한다. 지금 생산량 늘리는 회사가 시장 독식할 듯.",
+      why: "출처·날짜 없음, '확정·독식' 같은 단정적 표현, 다른 언론 보도 전무. → 믿고 증산했다면 재고 부담." },
+  ]},
+  { name: "2분기", news: [
+    { real: false, d: 1, c: 1, src: "영상 클립 (유튜브 쇼츠)", by: "채널 '오늘의정책'", time: "2027.03.30", url: "youtube.com/shorts/…",
+      title: "[영상] 정부 '금속 텀블러 내년부터 사용 금지' 발표",
+      body: "장관이 브리핑에서 금속 텀블러 사용 금지를 발표하는 영상이 확산 중이다.",
+      why: "AI 합성 영상: 입 모양과 음성 불일치, 정부 브리핑 기록 없음. → 믿고 감산했다면 판매 기회 손실." },
+    { real: true, d: 1.2, c: 1, src: "캠퍼스타임즈", by: "이하은 기자", time: "2027.03.02 10:00", url: "campustimes.co.kr/0302",
+      title: "개강 시즌 캠퍼스 굿즈·텀블러 판매 급증",
+      body: "주요 대학가 매장에서 개강 2주간 텀블러 판매가 전년 대비 20% 늘었다.",
+      why: "기자 실명, 구체적 수치·기간, 정상 도메인." },
+    { real: true, d: 1, c: 1.08, src: "한빛경제신문", by: "정민재 기자", time: "2027.03.15 08:40", url: "hanbitnews.com/eco/2703",
+      title: "택배 운임 8% 인상… 제조업 물류비 부담",
+      body: "주요 택배사가 다음 달부터 기업 고객 운임을 평균 8% 올린다고 공지했다.",
+      why: "기업 공식 공지 인용, 여러 매체 보도." },
+  ]},
+  { name: "3분기", news: [
+    { real: true, d: 1.3, c: 1, src: "기상청(가상) 보도자료", by: "예보국", time: "2027.06.20 11:00", url: "weather.go.kr(가상)",
+      title: "올여름 평년보다 덥다… 폭염일수 증가 예상",
+      body: "3개월 전망에서 폭염일수가 평년보다 많을 것으로 예보됐다. 보냉 제품 수요 증가가 예상된다.",
+      why: "공공기관 보도자료, 공식 도메인." },
+    { real: true, d: 0.85, c: 1, src: "산업일보", by: "박도현 기자", time: "2027.06.25 15:10", url: "sanupilbo.kr/2706-25",
+      title: "써모라인, 신제품 출시하며 가격 20% 인하",
+      body: "경쟁사 써모라인이 보급형 신제품을 출시하며 기존 대비 20% 낮은 가격을 책정했다.",
+      why: "기업 보도자료 인용. 경쟁 심화로 우리 수요는 감소." },
+    { real: false, d: 1, c: 1, src: "한빛뉴스", by: "온라인뉴스팀", time: "2027.07.01", url: "hanbit-news.co/breaking",
+      title: "[속보] 온기텀블러 제품서 유해물질 검출?",
+      body: "'국제소재안전연구원' 검사 결과 온기텀블러 제품에서 유해물질이 검출됐다는 주장이 나왔다.",
+      why: "도메인 사칭(hanbitnews.com이 아닌 hanbit-news.co), 검사 기관 실체 없음, 제목 끝 물음표. → 믿고 가격을 크게 내렸다면 매출 손실." },
+  ]},
+  { name: "4분기", news: [
+    { real: true, d: 1, c: 1.2, src: "한빛경제신문", by: "김서윤 기자", time: "2027.09.03 09:00", url: "hanbitnews.com/eco/2709",
+      title: "니켈 공급 차질… 스테인리스 가격 20% 급등",
+      body: "주요 산지 공급 차질로 스테인리스 원자재 가격이 한 달 새 20% 올랐다.",
+      why: "기자 실명, 정상 도메인, 국제 시세와 일치." },
+    { real: false, d: 1, c: 1, src: "팬 커뮤니티 게시글", by: "익명", time: "2027.09.10", url: "(커뮤니티 캡처)",
+      title: "아이돌 '루미' 공항 패션에 온기텀블러 포착!! 품절 각",
+      body: "인기 아이돌이 공항에서 온기텀블러를 든 사진이 퍼지고 있다. 곧 품절 대란 예상!",
+      why: "AI 합성 사진: 손가락 6개, 배경 글자 깨짐, 원본 사진 없음. → 믿고 대량 생산했다면 재고 폭탄." },
+    { real: true, d: 0.9, c: 1, src: "통계포털(가상)", by: "경제통계팀", time: "2027.09.15 12:00", url: "stats.go.kr(가상)",
+      title: "3분기 소매판매 2.1% 감소… 소비 둔화",
+      body: "가계 소비 위축으로 생활용품 소매판매가 전 분기 대비 감소했다.",
+      why: "공공 통계, 공식 도메인." },
+  ]},
+  { name: "5분기", news: [
+    { real: true, d: 1.15, c: 1, src: "캠퍼스타임즈", by: "이하은 기자", time: "2027.12.01 10:20", url: "campustimes.co.kr/1201",
+      title: "기업 단체 기념품 박람회 개최… 맞춤 텀블러 주문 몰려",
+      body: "연말 기업 기념품 박람회에 참가 업체 문의가 작년보다 크게 늘었다.",
+      why: "행사 공식 발표 인용, 기자 실명." },
+    { real: false, d: 1, c: 1, src: "재테크 카페 글", by: "닉네임 '환율도사'", time: "2027.12.03", url: "(카페 캡처)",
+      title: "환율 폭등! 수입 부품 가격 다음 달 3배 된다",
+      body: "다음 달부터 수입 부품 가격이 3배로 뛴다고 하니 지금 가격을 크게 올려야 한다.",
+      why: "근거 없는 과장 수치(3배), 개인 커뮤니티 글, 언론·통계 보도 없음. → 믿고 가격을 크게 올렸다면 수요 급감." },
+    { real: false, d: 1, c: 1, src: "영상 클립", by: "채널 '업계소식'", time: "2027.12.05", url: "youtube.com/…",
+      title: "[영상] 써모라인 대표 '우리 제품 불량 맞다' 시인",
+      body: "써모라인 대표가 제품 불량을 인정하는 영상이 퍼지고 있다. 경쟁사 고객이 대거 이동할 전망.",
+      why: "딥페이크: 눈 깜빡임 부자연스러움, 회사 공식 채널에 없음. → 믿고 증산했다면 재고 부담." },
+  ]},
+  { name: "6분기", news: [
+    { real: true, d: 1.35, c: 1, src: "한빛경제신문", by: "정민재 기자", time: "2028.01.05 09:00", url: "hanbitnews.com/eco/2801",
+      title: "연말·설 선물 시즌 생활용품 매출 증가 전망",
+      body: "유통업계는 선물 시즌 텀블러·보온병 매출이 크게 늘 것으로 내다봤다.",
+      why: "기자 실명, 업계 다수 인용, 정상 도메인." },
+    { real: true, d: 1, c: 0.92, src: "산업일보", by: "박도현 기자", time: "2028.01.07 13:00", url: "sanupilbo.kr/2801-07",
+      title: "원자재 가격 하락 전환… 제조원가 부담 완화",
+      body: "공급 차질이 해소되며 스테인리스 가격이 하락세로 돌아섰다.",
+      why: "이전 보도와 흐름이 이어지며 시세와 일치." },
+    { real: true, d: 1, c: 1, src: "팩트체크센터(가상)", by: "검증팀", time: "2028.01.08 10:00", url: "factcheck.or.kr(가상)",
+      title: "[팩트체크] SNS 확산 '텀블러 세균 범벅' 주장, 사실 아냐",
+      body: "SNS에서 퍼진 '텀블러 세균' 주장은 실험 조건을 왜곡한 것으로 확인됐다.",
+      why: "진짜 기사이지만 시장 영향은 없음. 자극적 주제라고 모두 가짜는 아니라는 점을 보여주는 카드." },
+  ]},
+];
+
+const BASE_DEMAND = 1000, BASE_PRICE = 25000, BASE_COST = 10000, HOLD_COST = 1000;
+const START_CASH = 20000000, TOKENS = 3, JUDGE_PT = 200000;
+
+let S;
+function reset() {
+  S = { round: 0, cash: START_CASH, inv: 0, tokens: TOKENS, judge: 0, history: [], picks: {}, checked: {} };
+  renderRound();
+}
+
+const won = n => (n < 0 ? "−" : "") + Math.abs(Math.round(n)).toLocaleString("ko-KR") + "원";
+const man = n => (n < 0 ? "−" : "") + (Math.abs(n) / 10000).toLocaleString("ko-KR", { maximumFractionDigits: 0 }) + "만 원";
+
+function marketOf(r) {
+  let d = 1, c = 1;
+  SCENARIO[r].news.forEach(n => { if (n.real) { d *= n.d; c *= n.c; } });
+  return { d, c };
+}
+function demandFor(price, mktMan, dMult) {
+  const priceF = Math.pow(BASE_PRICE / price, 1.8);
+  const mktF = 1 + 0.35 * Math.sqrt(mktMan / 500);
+  return Math.round(BASE_DEMAND * dMult * priceF * mktF);
+}
+// 비용은 현재 분기의 실제 원가 배수를 쓰되, 미리보기는 기본 원가 기준 (원가 뉴스를 판단해야 하므로)
+function unitCost(r) { return Math.round(BASE_COST * marketOf(r).c); }
+
+function renderHeader() {
+  document.getElementById("hRound").textContent = Math.min(S.round + 1, 6) + " / 6";
+  document.getElementById("hCash").textContent = man(S.cash);
+  document.getElementById("hInv").textContent = S.inv.toLocaleString("ko-KR") + "개";
+  document.getElementById("hTok").textContent = S.tokens + "개";
+  document.getElementById("hJudge").textContent = man(S.judge);
+}
+
+function renderRound() {
+  renderHeader();
+  const r = S.round, sc = SCENARIO[r];
+  document.getElementById("newsTitle").textContent = `${sc.name} 뉴스 (판정 후 의사결정)`;
+  const list = document.getElementById("newsList");
+  list.innerHTML = "";
+  sc.news.forEach((n, i) => {
+    const key = r + "-" + i, pick = S.picks[key], chk = S.checked[key];
+    const div = document.createElement("div");
+    div.className = "news";
+    div.innerHTML = `
+      <div class="meta"><span>📍 ${n.src}</span><span>✍️ ${n.by}</span><span>🕒 ${n.time}</span><code>${n.url}</code></div>
+      <h3>${n.title}</h3><p>${n.body}</p>
+      <div class="row">
+        <button data-k="${key}" data-v="real" class="${pick === "real" ? "sel-real" : ""}">진짜 같다</button>
+        <button data-k="${key}" data-v="fake" class="${pick === "fake" ? "sel-fake" : ""}">가짜 같다</button>
+        <button data-chk="${key}" ${chk || S.tokens <= 0 ? "disabled" : ""}>🔍 팩트체크 토큰 사용</button>
+      </div>
+      ${chk ? `<div class="verdict ${n.real ? "real" : "fake"}"><b>${n.real ? "✅ 사실 확인됨" : "❌ 가짜뉴스"}</b> — ${n.why}</div>` : ""}`;
+    list.appendChild(div);
+  });
+  list.querySelectorAll("button[data-v]").forEach(b => b.onclick = () => { S.picks[b.dataset.k] = b.dataset.v; renderRound(); });
+  list.querySelectorAll("button[data-chk]").forEach(b => b.onclick = () => {
+    if (S.tokens <= 0) return;
+    S.tokens--; S.checked[b.dataset.chk] = true;
+    const [rr, ii] = b.dataset.chk.split("-").map(Number);
+    S.picks[b.dataset.chk] = SCENARIO[rr].news[ii].real ? "real" : "fake";
+    renderRound();
+  });
+  updatePreview();
+}
+
+function readInputs() {
+  return {
+    price: +document.getElementById("price").value,
+    prod: Math.max(0, Math.floor(+document.getElementById("prod").value || 0)),
+    mkt: +document.getElementById("mkt").value,
+  };
+}
+function updatePreview() {
+  const { price, prod, mkt } = readInputs();
+  document.getElementById("vPrice").textContent = price.toLocaleString("ko-KR") + "원";
+  document.getElementById("vMkt").textContent = mkt + "만 원";
+  const baseDemand = demandFor(price, mkt, 1);
+  const spend = prod * BASE_COST + mkt * 10000;
+  document.getElementById("preview").innerHTML =
+    `뉴스 영향이 없다면 예상 수요 <b>${baseDemand.toLocaleString("ko-KR")}개</b> · 판매 가능 수량 ${(prod + S.inv).toLocaleString("ko-KR")}개<br>
+     예상 지출(기본 원가 기준) <b>${man(spend)}</b> / 보유 현금 ${man(S.cash)}<br>
+     <span class="small">※ 진짜 뉴스가 수요·원가를 바꿉니다. 어떤 뉴스를 믿을지가 핵심입니다.</span>`;
+  const err = document.getElementById("err");
+  const maxSpend = prod * unitCost(S.round) + mkt * 10000;
+  err.textContent = maxSpend > S.cash ? "현금이 부족합니다. 생산량이나 마케팅비를 줄이세요." : "";
+  document.getElementById("closeBtn").disabled = maxSpend > S.cash;
+}
+
+function closeQuarter() {
+  const r = S.round, sc = SCENARIO[r], { price, prod, mkt } = readInputs();
+  const m = marketOf(r), uc = unitCost(r);
+  const prodCost = prod * uc, mktCost = mkt * 10000;
+  if (prodCost + mktCost > S.cash) return;
+  const demand = demandFor(price, mkt, m.d);
+  const avail = S.inv + prod;
+  const sold = Math.min(demand, avail);
+  const left = avail - sold;
+  const revenue = sold * price, hold = left * HOLD_COST;
+  const profit = revenue - prodCost - mktCost - hold;
+  // 판별 점수
+  let jDelta = 0, correct = 0, wrong = 0;
+  sc.news.forEach((n, i) => {
+    const p = S.picks[r + "-" + i]; if (!p) return;
+    if ((p === "real") === n.real) { jDelta += JUDGE_PT; correct++; } else { jDelta -= JUDGE_PT; wrong++; }
+  });
+  S.cash += profit; S.inv = left; S.judge += jDelta;
+  S.history.push({ name: sc.name, price, prod, mkt, demand, sold, left, revenue, cost: prodCost + mktCost + hold, profit, correct, wrong, uc });
+  showResult(r, { demand, sold, left, revenue, prodCost, mktCost, hold, profit, jDelta, correct, wrong, uc, m });
+}
+
+function showResult(r, x) {
+  const sc = SCENARIO[r];
+  const panel = document.getElementById("resultPanel");
+  panel.classList.remove("hidden");
+  const last = r === SCENARIO.length - 1;
+  panel.innerHTML = `
+    <h2>${sc.name} 결과 — 영업이익 <span class="${x.profit >= 0 ? "pos" : "neg"}">${man(x.profit)}</span></h2>
+    <table>
+      <tr><th>항목</th><th>값</th></tr>
+      <tr><td>실제 시장 수요 (수요 배수 ×${x.m.d.toFixed(2)})</td><td>${x.demand.toLocaleString("ko-KR")}개</td></tr>
+      <tr><td>판매량 / 남은 재고</td><td>${x.sold.toLocaleString("ko-KR")}개 / ${x.left.toLocaleString("ko-KR")}개</td></tr>
+      <tr><td>매출</td><td>${won(x.revenue)}</td></tr>
+      <tr><td>생산비 (개당 ${x.uc.toLocaleString("ko-KR")}원, 원가 배수 ×${x.m.c.toFixed(2)})</td><td>${won(-x.prodCost)}</td></tr>
+      <tr><td>마케팅비 + 재고 보관비</td><td>${won(-(x.mktCost + x.hold))}</td></tr>
+      <tr><td><b>뉴스 판별</b> (정답 ${x.correct} · 오답 ${x.wrong})</td><td class="${x.jDelta >= 0 ? "pos" : "neg"}">${won(x.jDelta)}</td></tr>
+    </table>
+    <h2 style="margin-top:16px">뉴스 진위 공개</h2>
+    ${sc.news.map(n => `<p style="font-size:13px;margin:6px 0"><span class="tag ${n.real ? "real" : "fake"}">${n.real ? "진짜" : "가짜"}</span> <b>${n.title}</b><br><span class="small">${n.why}</span></p>`).join("")}
+    <div style="margin-top:14px"><button class="primary" id="nextBtn">${last ? "최종 결과 보기 →" : "다음 분기 →"}</button></div>`;
+  document.getElementById("closeBtn").disabled = true;
+  document.querySelectorAll("#newsList button").forEach(b => b.disabled = true);
+  document.getElementById("nextBtn").onclick = () => {
+    panel.classList.add("hidden");
+    if (last) return showFinal();
+    S.round++; renderRound(); window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+  panel.scrollIntoView({ behavior: "smooth" });
+}
+
+function showFinal() {
+  S.round = SCENARIO.length; renderHeader();
+  document.getElementById("hRound").textContent = "종료";
+  const invValue = S.inv * BASE_COST * 0.5;
+  const companyValue = S.cash + invValue;
+  const total = companyValue + S.judge;
+  const c = S.history.reduce((a, h) => a + h.correct, 0), w = S.history.reduce((a, h) => a + h.wrong, 0);
+  const totalNews = SCENARIO.reduce((a, s) => a + s.news.length, 0);
+  document.getElementById("game").innerHTML = `
+    <section class="panel" style="grid-column:1/-1">
+      <h2>🏁 최종 결과</h2>
+      <div class="big">${man(total)}</div>
+      <p class="small">기업가치 ${man(companyValue)} (현금 ${man(S.cash)} + 재고 평가액 ${man(invValue)}, 재고는 원가의 50%로 평가) + 판별 점수 ${man(S.judge)}<br>
+      뉴스 판별: ${totalNews}건 중 정답 ${c}건 · 오답 ${w}건 · 미판정 ${totalNews - c - w}건 · 시작 자본 ${man(START_CASH)}</p>
+      <table style="margin-top:12px">
+        <tr><th>분기</th><th>가격</th><th>생산</th><th>마케팅</th><th>수요</th><th>판매</th><th>재고</th><th>영업이익</th><th>판별</th></tr>
+        ${S.history.map(h => `<tr><td>${h.name}</td><td>${h.price.toLocaleString("ko-KR")}</td><td>${h.prod.toLocaleString("ko-KR")}</td><td>${h.mkt}만</td><td>${h.demand.toLocaleString("ko-KR")}</td><td>${h.sold.toLocaleString("ko-KR")}</td><td>${h.left.toLocaleString("ko-KR")}</td><td class="${h.profit >= 0 ? "pos" : "neg"}">${man(h.profit)}</td><td>${h.correct}/${h.correct + h.wrong}</td></tr>`).join("")}
+      </table>
+      <p class="small" style="margin-top:12px">실제 대회에서는 모든 팀이 같은 시나리오를 받아 최종 점수로 순위를 매기고, 분기 종료마다 진행자가 가짜뉴스의 판별 단서를 해설합니다.</p>
+      <button class="primary" onclick="location.reload()">다시 하기</button>
+    </section>`;
+}
+
+["price", "prod", "mkt"].forEach(id => document.getElementById(id).addEventListener("input", updatePreview));
+document.getElementById("closeBtn").onclick = closeQuarter;
+reset();
+</script>
+</body>
+</html>
