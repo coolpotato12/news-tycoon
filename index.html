@@ -8,141 +8,168 @@
   :root{
     --bg:#f3f5f9; --card:#fff; --ink:#14181f; --muted:#667085; --line:#e4e7ec;
     --brand:#2f5bea; --brand-soft:#e8eeff; --good:#12a150; --good-soft:#e3f6ea;
-    --bad:#e5484d; --bad-soft:#fdecec; --warn:#f5a524; --warn-soft:#fff4dc;
+    --bad:#e5484d; --bad-soft:#fdecec; --warn:#f5a524; --warn-soft:#fff4dc; --violet:#7a5af8; --violet-soft:#f1edff;
   }
   *{box-sizing:border-box}
   html,body{overflow-x:hidden}
-  .chip{max-width:100%;overflow-wrap:anywhere}
-  .timeline .q{min-width:0}
-  .grid>*,.final>*{min-width:0}
-  .ctl .scale span{white-space:nowrap}
   body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
   button{font:inherit;cursor:pointer}
-  .wrap{max-width:1180px;margin:0 auto;padding:18px 18px 40px}
+  .wrap{max-width:1200px;margin:0 auto;padding:18px 18px 40px}
+  .pos{color:var(--good)} .neg{color:var(--bad)}
 
-  /* 상단 바 */
+  /* 상단 */
   .top{background:linear-gradient(120deg,#1d2b64,#2f5bea);color:#fff}
   .top .wrap{padding:18px 18px 22px}
   .title{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
   .title h1{margin:0;font-size:20px;letter-spacing:-.3px}
-  .title .co{font-size:13px;opacity:.85}
+  .title .co{font-size:13px;opacity:.9}
   .timeline{display:flex;gap:6px;margin-top:14px}
-  .timeline .q{flex:1;text-align:center;font-size:12px;padding:6px 0;border-radius:8px;background:rgba(255,255,255,.12);color:rgba(255,255,255,.75)}
+  .timeline .q{flex:1;min-width:0;text-align:center;font-size:12px;padding:6px 0;border-radius:8px;background:rgba(255,255,255,.12);color:rgba(255,255,255,.75)}
   .timeline .q.done{background:rgba(255,255,255,.28);color:#fff}
   .timeline .q.now{background:#fff;color:var(--brand);font-weight:800}
   .timeline .q small{display:block;font-size:11px;font-weight:600}
 
-  /* KPI 카드 */
-  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:-14px}
-  .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:0 2px 6px rgba(16,24,40,.05)}
-  .kpi .lb{font-size:12px;color:var(--muted)}
-  .kpi .v{font-size:22px;font-weight:800;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
-  .tokens span{font-size:20px;margin-right:2px}
+  .kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:-14px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:0 2px 6px rgba(16,24,40,.05);min-width:0}
+  .kpi .lb{font-size:12px;color:var(--muted);white-space:nowrap}
+  .kpi .v{font-size:19px;font-weight:800;letter-spacing:-.4px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .tokens span{font-size:17px}
   .tokens .off{filter:grayscale(1);opacity:.3}
 
-  /* 단계 표시 */
   .steps{display:flex;gap:8px;margin:16px 0}
-  .step{flex:1;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--muted)}
+  .step{flex:1;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--muted);min-width:0}
   .step b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--line);color:var(--muted);font-size:13px;flex:none}
   .step.on{border-color:var(--brand);color:var(--ink);font-weight:700}
   .step.on b{background:var(--brand);color:#fff}
   .step.ok b{background:var(--good);color:#fff}
+  .timer{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:800;color:var(--brand)}
 
-  .grid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;align-items:start}
+  .grid{display:grid;grid-template-columns:1fr 1.15fr;gap:16px;align-items:start}
+  .grid>*{min-width:0}
   .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
   .panel h2{margin:0 0 4px;font-size:16px}
   .panel .sub{margin:0 0 12px;font-size:13px;color:var(--muted)}
 
-  /* 뉴스 카드 */
-  .news{border:2px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;transition:border-color .15s,background .15s}
-  .news.p-real{border-color:var(--good);background:#fbfefc}
-  .news.p-fake{border-color:var(--bad);background:#fffbfb}
-  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
-  .chip{font-size:12px;background:#f2f4f7;color:#344054;border-radius:999px;padding:2px 9px}
-  .chip.url{font-family:ui-monospace,Consolas,monospace;font-size:11.5px}
-  .news h3{margin:0 0 4px;font-size:16px;letter-spacing:-.2px}
-  .news p{margin:0 0 10px;font-size:13.5px;color:#344054}
-  .impact{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;border-radius:8px;padding:4px 10px;margin-bottom:10px}
-  .impact.up{background:var(--good-soft);color:#0b7a3b}
-  .impact.down{background:var(--bad-soft);color:#b42318}
-  .impact.none{background:#f2f4f7;color:var(--muted)}
-  .judge{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}
-  .jb{border:2px solid var(--line);background:#fff;border-radius:10px;padding:9px 0;font-weight:700;font-size:14px}
-  .jb.real.sel{background:var(--good);border-color:var(--good);color:#fff}
-  .jb.fake.sel{background:var(--bad);border-color:var(--bad);color:#fff}
-  .jb.chk{padding:9px 12px;font-weight:600;background:var(--warn-soft);border-color:#f8d48a;color:#8a5a00}
-  .jb:disabled{opacity:.4;cursor:not-allowed}
-  .verdict{margin-top:10px;padding:9px 11px;border-radius:10px;font-size:13px}
-  .verdict.real{background:var(--good-soft);color:#0b5c2e}
-  .verdict.fake{background:var(--bad-soft);color:#912018}
-
+  /* 가이드 */
   .guide{background:#f5f8ff;border:1px solid #c9d6ff;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:13px}
   .guide summary{font-weight:800;cursor:pointer;color:#1d2b64}
   .guide ol{margin:8px 0 2px;padding-left:20px}
   .guide li{margin:3px 0}
+
+  /* 뉴스 목록 */
+  .nitem{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;transition:border-color .15s,transform .1s}
+  .nitem:hover{border-color:#b6c4f5;transform:translateY(-1px)}
+  .nitem.p-real{border-color:var(--good);background:#fbfefc}
+  .nitem.p-fake{border-color:var(--bad);background:#fffbfb}
+  .cat{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-size:20px}
+  .cat.demand{background:var(--brand-soft)} .cat.cost{background:var(--warn-soft)} .cat.market{background:var(--violet-soft)}
+  .nmain{flex:1;min-width:0}
+  .nmain .t{font-weight:800;font-size:15px;letter-spacing:-.2px}
+  .nmain .s{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .status{flex:none;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;background:#f2f4f7;color:var(--muted)}
+  .status.real{background:var(--good);color:#fff} .status.fake{background:var(--bad);color:#fff}
+  .more{flex:none;color:var(--muted);font-size:18px}
+
+  /* 기사 모달 */
+  .modal{position:fixed;inset:0;background:rgba(16,24,40,.55);display:grid;place-items:center;padding:16px;z-index:10}
+  .modal.hidden{display:none}
+  .sheet{background:#fff;border-radius:18px;max-width:720px;width:100%;max-height:92vh;overflow:auto;padding:22px;position:relative}
+  .x{position:absolute;right:14px;top:12px;border:0;background:#f2f4f7;border-radius:8px;width:32px;height:32px;font-size:16px}
+  .paper{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fffdf8}
+  .paper .press{font-size:12px;font-weight:800;color:#344054;letter-spacing:.3px;border-bottom:2px solid #14181f;padding-bottom:6px;margin-bottom:10px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .paper h3{margin:0 0 6px;font-size:21px;line-height:1.35;letter-spacing:-.4px}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+  .chip{font-size:12px;background:#f2f4f7;color:#344054;border-radius:999px;padding:2px 9px;max-width:100%;overflow-wrap:anywhere}
+  .chip.url{font-family:ui-monospace,Consolas,monospace;font-size:11.5px}
+  .paper p{margin:0 0 10px;font-size:14.5px;color:#1f2937}
+  .attach{background:#f2f4f7;border-radius:10px;padding:10px 12px;font-size:13px;color:#344054;margin-bottom:10px}
+  .facts{background:#f8f9fc;border-left:4px solid var(--brand);border-radius:6px;padding:10px 14px;margin:6px 0 4px}
+  .facts b{font-size:13px}
+  .facts ul{margin:4px 0 0;padding-left:18px;font-size:13.5px}
+  .impact{display:inline-flex;gap:6px;font-size:13px;font-weight:800;border-radius:8px;padding:5px 10px;margin:12px 0}
+  .impact.up{background:var(--good-soft);color:#0b7a3b} .impact.down{background:var(--bad-soft);color:#b42318} .impact.none{background:#f2f4f7;color:var(--muted)}
+  .judge{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}
+  .jb{border:2px solid var(--line);background:#fff;border-radius:10px;padding:11px 0;font-weight:800;font-size:15px}
+  .jb.real.sel{background:var(--good);border-color:var(--good);color:#fff}
+  .jb.fake.sel{background:var(--bad);border-color:var(--bad);color:#fff}
+  .jb.chk{padding:11px 14px;font-weight:700;background:var(--warn-soft);border-color:#f8d48a;color:#8a5a00}
+  .jb:disabled{opacity:.45;cursor:not-allowed}
+  .verdict{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:13px}
+  .verdict.real{background:var(--good-soft);color:#0b5c2e} .verdict.fake{background:var(--bad-soft);color:#912018}
+
   /* 의사결정 */
-  .ctl{margin:14px 0}
-  .ctl .row{display:flex;justify-content:space-between;align-items:baseline}
+  .lockbox{position:relative}
+  .lock{position:absolute;inset:0;background:rgba(255,255,255,.82);backdrop-filter:blur(2px);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px;z-index:2}
+  .lock .big{font-size:40px;font-weight:900;color:var(--brand);font-variant-numeric:tabular-nums}
+  .lock button{border:0;background:var(--brand);color:#fff;border-radius:10px;padding:11px 18px;font-weight:800}
+  .tabs{display:flex;gap:6px;margin-bottom:12px}
+  .tab{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 4px;font-size:13.5px;font-weight:700;color:var(--muted)}
+  .tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .sec{display:none}
+  .sec.on{display:block}
+  .ctl{margin:12px 0}
+  .ctl .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
   .ctl label{font-weight:700;font-size:14px}
-  .ctl .val{font-weight:800;font-size:18px;color:var(--brand);font-variant-numeric:tabular-nums}
+  .ctl .val{font-weight:800;font-size:17px;color:var(--brand);font-variant-numeric:tabular-nums;white-space:nowrap}
   .ctl input[type=range]{width:100%;accent-color:var(--brand)}
+  .hint{font-size:12px;color:var(--muted)}
   .scale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
   .stepper{display:flex;gap:6px;align-items:center}
   .stepper button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;font-weight:700}
   .stepper input{flex:1;min-width:0;text-align:center;font:inherit;font-size:18px;font-weight:800;border:1px solid var(--line);border-radius:8px;padding:5px}
   .fit{margin-top:6px;width:100%;border:1px dashed var(--brand);background:var(--brand-soft);color:var(--brand);border-radius:8px;padding:7px;font-weight:700;font-size:13px}
-  .forecast{background:#f8f9fc;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px}
-  .forecast .h{font-size:13px;font-weight:700;margin-bottom:8px}
-  .bar{display:grid;grid-template-columns:86px 1fr 70px;align-items:center;gap:8px;font-size:12.5px;margin:5px 0}
+  .capbar{height:10px;background:#eaecf0;border-radius:5px;overflow:hidden;margin-top:6px}
+  .capbar div{height:100%;background:var(--brand)}
+  .opt{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}
+  .opt.on{border-color:var(--violet);background:var(--violet-soft)}
+  .opt input{margin-top:4px;accent-color:var(--violet)}
+  .forecast{background:#f8f9fc;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px}
+  .forecast .h{font-size:13px;font-weight:800;margin-bottom:8px}
+  .bar{display:grid;grid-template-columns:76px 1fr 66px;align-items:center;gap:8px;font-size:12.5px;margin:5px 0}
   .bar .track{height:12px;background:#eaecf0;border-radius:6px;overflow:hidden}
   .bar .fill{height:100%;border-radius:6px;transition:width .25s}
   .bar .num{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
-  .money{display:flex;justify-content:space-between;font-size:13px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
-  .money b{font-variant-numeric:tabular-nums}
+  .ledger{margin-top:8px;border-top:1px solid var(--line);padding-top:6px;font-size:13px}
+  .ledger div{display:flex;justify-content:space-between;padding:2px 0}
+  .ledger b{font-variant-numeric:tabular-nums}
+  .ledger .sum{border-top:1px solid var(--line);margin-top:4px;padding-top:6px;font-size:14px}
   .go{width:100%;margin-top:12px;border:0;border-radius:12px;padding:14px;font-size:16px;font-weight:800;background:var(--brand);color:#fff}
   .go:disabled{background:#98a2b3;cursor:not-allowed}
-  .warn{font-size:12.5px;color:#b42318;margin-top:6px;min-height:18px}
-  .note{font-size:12px;color:var(--muted);margin-top:8px}
+  .warn{font-size:12.5px;margin-top:6px;min-height:18px;color:#8a5a00}
 
-  /* 결과 모달 */
-  .modal{position:fixed;inset:0;background:rgba(16,24,40,.55);display:grid;place-items:center;padding:16px;z-index:10}
-  .modal.hidden{display:none}
-  .sheet{background:#fff;border-radius:18px;max-width:640px;width:100%;max-height:92vh;overflow:auto;padding:22px}
-  .sheet h2{margin:0;font-size:15px;color:var(--muted)}
-  .profit{font-size:40px;font-weight:900;letter-spacing:-1px;margin:2px 0 12px}
-  .pos{color:var(--good)} .neg{color:var(--bad)}
+  /* 결과 */
+  .profit{font-size:38px;font-weight:900;letter-spacing:-1px;margin:2px 0 12px}
   .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-  .tile{background:#f8f9fc;border-radius:10px;padding:9px 10px}
+  .tile{background:#f8f9fc;border-radius:10px;padding:9px 10px;min-width:0}
   .tile .lb{font-size:11.5px;color:var(--muted)}
   .tile .v{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
-  .reveal{margin-top:14px}
   .rv{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;padding:9px 0;border-top:1px solid var(--line);font-size:13px}
   .badge{font-size:11.5px;font-weight:800;border-radius:6px;padding:2px 7px;white-space:nowrap}
-  .badge.real{background:var(--good-soft);color:#0b7a3b}
-  .badge.fake{background:var(--bad-soft);color:#b42318}
+  .badge.real{background:var(--good-soft);color:#0b7a3b} .badge.fake{background:var(--bad-soft);color:#b42318}
   .ox{font-size:18px;font-weight:900}
-  .rv .why{color:var(--muted);font-size:12px}
-
-  /* 최종 */
-  .final{display:grid;grid-template-columns:1fr 1.3fr;gap:16px}
+  .why{color:var(--muted);font-size:12px}
+  .final{display:grid;grid-template-columns:1fr 1.3fr;gap:16px;margin-top:16px}
+  .final>*{min-width:0}
   .grade{font-size:72px;font-weight:900;line-height:1;color:var(--brand)}
-  table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
-  th,td{padding:7px 5px;border-bottom:1px solid var(--line);text-align:right}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+  th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}
   th:first-child,td:first-child{text-align:left}
   footer{text-align:center;font-size:12px;color:var(--muted);padding:6px 16px 24px}
 
+  @media (max-width:980px){ .kpis{grid-template-columns:repeat(3,1fr)} }
   @media (max-width:880px){
     .grid,.final{grid-template-columns:minmax(0,1fr)}
-    .kpis{grid-template-columns:repeat(2,1fr)}
     .steps .step span{display:none}
+    .tiles{grid-template-columns:repeat(2,1fr)}
   }
+  @media (max-width:520px){ .kpis{grid-template-columns:repeat(2,1fr)} }
 </style>
 </head>
 <body>
 <div class="top"><div class="wrap">
   <div class="title">
     <h1>📰 뉴스 기반 모의경영 대회</h1>
-    <div class="co">우리 회사: <b>구아귀 컴퍼니</b> (가상 기업) · 데모</div>
+    <div class="co">우리 회사: <b>구아귀 컴퍼니</b> (가상 텀블러 제조사) · 데모</div>
   </div>
   <div class="timeline" id="timeline"></div>
 </div></div>
@@ -151,20 +178,22 @@
   <div class="kpis">
     <div class="kpi"><div class="lb">💰 보유 현금</div><div class="v" id="kCash"></div></div>
     <div class="kpi"><div class="lb">📦 창고 재고</div><div class="v" id="kInv"></div></div>
+    <div class="kpi"><div class="lb">🏭 생산 능력/분기</div><div class="v" id="kCap"></div></div>
+    <div class="kpi"><div class="lb">🧪 품질 지수</div><div class="v" id="kQ"></div></div>
     <div class="kpi"><div class="lb">🔍 팩트체크 토큰</div><div class="v tokens" id="kTok"></div></div>
-    <div class="kpi"><div class="lb">🎯 뉴스 판별 점수</div><div class="v" id="kJudge"></div></div>
+    <div class="kpi"><div class="lb">🎯 판별 점수</div><div class="v" id="kJudge"></div></div>
   </div>
 
   <div class="steps">
-    <div class="step" id="st1"><b>1</b><span>뉴스 진짜·가짜 판정</span></div>
-    <div class="step" id="st2"><b>2</b><span>가격·생산·마케팅 결정</span></div>
-    <div class="step" id="st3"><b>3</b><span>분기 결과 확인</span></div>
+    <div class="step" id="st1"><b>1</b><span>뉴스 분석·진위 판정</span><span class="timer" id="timer"></span></div>
+    <div class="step" id="st2"><b>2</b><span>경영 의사결정</span></div>
+    <div class="step" id="st3"><b>3</b><span>분기 결과</span></div>
   </div>
 
   <div class="grid">
     <section class="panel">
       <h2 id="newsTitle">이번 분기 뉴스</h2>
-      <p class="sub">일부는 AI로 만든 가짜뉴스입니다. 출처·날짜·주소를 보고 판정하세요. 맞히면 +20만, 틀리면 −20만 원.</p>
+      <p class="sub">제목을 눌러 기사 전문을 읽고 진짜/가짜를 판정하세요. 일부는 AI로 만든 가짜뉴스입니다. 맞히면 +20만, 틀리면 −20만 원.</p>
       <details class="guide" id="guide" open>
         <summary>🧭 가짜뉴스 판별법 — 판정 전에 이 6가지를 확인하세요</summary>
         <ol>
@@ -172,316 +201,484 @@
           <li><b>날짜·시간</b>: 작성 시각이 명확한가? '날짜 없음'은 의심</li>
           <li><b>주소(도메인)</b>: 진짜 언론사 주소와 한 글자라도 다른 사칭 주소(예: hanbitnews.com ↔ hanbit-news.co)인가?</li>
           <li><b>표현</b>: '확정', '!!', '품절 각'처럼 단정적이고 자극적인가? 제목 끝 물음표는 근거가 약하다는 신호</li>
-          <li><b>교차 확인</b>: 공식 브리핑·보도자료·여러 언론에서 같은 내용을 다루는가?</li>
-          <li><b>사진·영상</b>: 출처 없는 캡처·쇼츠 영상인가? 실제 대회에서는 손가락 개수, 입 모양, 배경 글자 깨짐 같은 합성 흔적도 확인</li>
+          <li><b>교차 확인</b>: 공식 브리핑·보도자료·통계 등 확인 가능한 근거가 있는가?</li>
+          <li><b>사진·영상</b>: 출처 없는 캡처·쇼츠인가? 손가락 개수, 입 모양, 배경 글자 깨짐 같은 합성 흔적이 있는가?</li>
         </ol>
       </details>
       <div id="newsList"></div>
     </section>
 
-    <section class="panel">
+    <section class="panel lockbox">
+      <div class="lock" id="lock">
+        <div style="font-weight:800">📖 뉴스 분석 시간</div>
+        <div class="big" id="lockTimer">10:00</div>
+        <div class="hint">실제 대회에서는 10분 동안 팀원과 기사를 읽고 판정합니다.<br>분석이 끝나면 경영 의사결정을 시작하세요.</div>
+        <button id="unlockBtn">분석 끝 · 경영 결정 시작 →</button>
+      </div>
+
       <h2>경영 의사결정</h2>
-      <p class="sub">'진짜'로 판정한 뉴스만 아래 예상치에 반영됩니다.</p>
-
-      <div class="ctl">
-        <div class="row"><label>판매 가격</label><span class="val" id="vPrice"></span></div>
-        <input type="range" id="price" min="15000" max="35000" step="1000" value="25000">
-        <div class="scale"><span>15,000 (싸게 많이)</span><span>25,000</span><span>35,000 (비싸게 적게)</span></div>
+      <p class="sub">'진짜'로 판정한 뉴스만 아래 예상치에 반영됩니다. 영업·생산·투자 탭을 오가며 결정하세요.</p>
+      <div class="tabs">
+        <button class="tab on" data-t="sales">🏷️ 영업</button>
+        <button class="tab" data-t="prod">🏭 생산</button>
+        <button class="tab" data-t="inv">📈 투자</button>
       </div>
 
-      <div class="ctl">
-        <div class="row"><label>마케팅비</label><span class="val" id="vMkt"></span></div>
-        <input type="range" id="mkt" min="0" max="500" step="10" value="100">
-        <div class="scale"><span>0</span><span>250만</span><span>500만 원</span></div>
-      </div>
-
-      <div class="ctl">
-        <div class="row"><label>생산량</label><span class="note" id="prodCap"></span></div>
-        <div class="stepper">
-          <button data-d="-100">−100</button>
-          <input type="number" id="prod" min="0" step="50" value="1000">
-          <button data-d="100">+100</button>
+      <div class="sec on" id="sec-sales">
+        <div class="ctl">
+          <div class="row"><label>판매 가격</label><span class="val" id="vPrice"></span></div>
+          <input type="range" id="price" min="15000" max="35000" step="1000" value="25000">
+          <div class="scale"><span>15,000 (싸게 많이)</span><span>25,000</span><span>35,000 (비싸게 적게)</span></div>
         </div>
-        <button class="fit" id="fitBtn">🎯 예상 수요에 맞춰 생산하기</button>
+        <div class="ctl">
+          <div class="row"><label>마케팅비</label><span class="val" id="vMkt"></span></div>
+          <input type="range" id="mkt" min="0" max="500" step="10" value="100">
+          <div class="hint">광고·SNS 홍보. 많이 쓸수록 수요가 늘지만 효과는 점점 줄어듭니다.</div>
+        </div>
+      </div>
+
+      <div class="sec" id="sec-prod">
+        <div class="ctl">
+          <div class="row"><label>생산량</label><span class="hint" id="prodCap"></span></div>
+          <div class="stepper">
+            <button data-d="-100">−100</button>
+            <input type="number" id="prod" min="0" step="50" value="1000">
+            <button data-d="100">+100</button>
+          </div>
+          <div class="capbar"><div id="capFill"></div></div>
+          <button class="fit" id="fitBtn">🎯 예상 수요에 맞춰 생산하기</button>
+          <div class="hint" style="margin-top:6px">개당 원가는 기본 10,000원이며 원자재·물류 뉴스에 따라 바뀝니다. 남은 재고는 개당 1,000원 보관비.</div>
+        </div>
+      </div>
+
+      <div class="sec" id="sec-inv">
+        <div class="ctl">
+          <div class="row"><label>🧪 연구개발(R&D)</label><span class="val" id="vRd"></span></div>
+          <input type="range" id="rd" min="0" max="600" step="100" value="0">
+          <div class="hint">200만 원당 품질 지수 +1 → <b>다음 분기부터</b> 수요 +4%씩 영구 증가</div>
+        </div>
+        <div class="ctl">
+          <label class="opt" id="capexOpt"><input type="checkbox" id="capex">
+            <span><b>🏭 생산라인 증설 (800만 원)</b><br><span class="hint">생산 능력 +500개/분기, <b>다음 분기부터</b> 적용</span></span></label>
+        </div>
+        <div class="ctl">
+          <div class="row"><label>📈 주식형 펀드 투자</label><span class="val" id="vFund"></span></div>
+          <input type="range" id="fund" min="0" max="2000" step="100" value="0">
+          <div class="hint">여유 자금을 이번 분기 동안 펀드에 넣고 분기 말에 수익(손실)과 함께 돌려받습니다. 증시 뉴스를 참고하세요.</div>
+        </div>
       </div>
 
       <div class="forecast">
-        <div class="h">📊 내 판정 기준 예상</div>
+        <div class="h">📊 내 판정 기준 이번 분기 예상</div>
         <div class="bar"><span>예상 수요</span><div class="track"><div class="fill" id="bDem" style="background:var(--brand)"></div></div><span class="num" id="nDem"></span></div>
-        <div class="bar"><span>판매 가능</span><div class="track"><div class="fill" id="bAvail" style="background:var(--good)"></div></div><span class="num" id="nAvail"></span></div>
-        <div class="money"><span>예상 지출 (생산 + 마케팅)</span><b id="mSpend"></b></div>
-        <div class="money" style="border:0;padding-top:2px;margin-top:2px"><span>예상 영업이익</span><b id="mProfit"></b></div>
+        <div class="bar"><span>판매 가능</span><div class="track"><div class="fill" id="bAvail"></div></div><span class="num" id="nAvail"></span></div>
+        <div class="ledger">
+          <div><span>예상 매출</span><b id="fRev"></b></div>
+          <div><span>생산비 + 마케팅 + 보관비</span><b id="fOp"></b></div>
+          <div><span>투자 지출 (R&D + 증설)</span><b id="fInv"></b></div>
+          <div><span>펀드 예상 손익</span><b id="fFund"></b></div>
+          <div class="sum"><span>예상 순현금 변화</span><b id="fNet"></b></div>
+          <div><span>결정 후 남는 현금 (최소)</span><b id="fLeft"></b></div>
+        </div>
       </div>
-
       <div class="warn" id="warn"></div>
       <button class="go" id="closeBtn">분기 마감하고 결과 보기 →</button>
-      <p class="note">판정하지 않은 뉴스는 예상에 반영되지 않습니다. 남은 재고는 다음 분기로 넘어가며 개당 1,000원의 보관비가 듭니다.</p>
     </section>
   </div>
 </div>
 
-<div class="modal hidden" id="modal"><div class="sheet" id="sheet"></div></div>
+<div class="modal hidden" id="nModal"><div class="sheet" id="nSheet"></div></div>
+<div class="modal hidden" id="rModal"><div class="sheet" id="rSheet"></div></div>
 
-<footer>정보시스템학과 학생회 신규 행사 기획안 첨부 데모 · 등장하는 기업·인물·언론사는 모두 가상입니다.</footer>
+<footer>정보시스템학과 학생회 신규 행사 기획안 첨부 데모 · 등장하는 기업·인물·언론사·기관은 모두 가상입니다.</footer>
 
 <script>
-// ===== 시나리오 (모든 팀 동일) =====
-// real: 진짜 여부 / d,c: 실제 수요·원가 배수 / cd,cc: 기사가 주장하는 영향(가짜뉴스는 실제 영향 없음)
-const SCENARIO = [
- { name:"1분기", news:[
-  {real:true,d:1.15,c:1,cd:1.15,cc:1,src:"한빛경제신문",by:"김서윤 기자",time:"2027.01.06 09:12",url:"hanbitnews.com/eco/2701",
-   title:"다회용 컵 할인 제도 전국 확대… 친환경 소비 늘 듯",body:"환경부(가상)는 6일 브리핑에서 카페 다회용 컵 할인(300원)을 다음 달부터 전국 프랜차이즈로 확대한다고 밝혔다. 업계는 개인 텀블러 수요가 약 15% 늘 것으로 본다.",
-   why:"공식 브리핑·기자 실명·정상 도메인, 여러 매체 동시 보도."},
-  {real:true,d:1,c:0.95,cd:1,cc:0.95,src:"산업일보",by:"박도현 기자",time:"2027.01.08 14:30",url:"sanupilbo.kr/2701-08",
-   title:"알루미늄·스테인리스 원자재 가격 안정세",body:"국제 알루미늄·스테인리스 시세가 3개월 연속 하락했다. 금속 소비재 업체의 개당 생산원가가 약 5% 낮아질 전망이다.",
-   why:"구체적 기간·출처 명시, 다른 통계와 일치."},
-  {real:false,d:1,c:1,cd:1.3,cc:1,src:"SNS 캡처 이미지",by:"작성자 미상",time:"날짜 없음",url:"(링크 없음)",
-   title:"[단독] 경쟁사 '써모라인' 다음 달 파산 확정!!",body:"'내부자 제보'에 따르면 써모라인의 다음 달 파산이 확정됐다고 한다. 써모라인 고객이 모두 넘어오면 수요가 30%는 늘 테니 지금 생산을 늘려야 한다는 주장이다.",
-   why:"출처·날짜 없음, '확정·독식' 같은 단정 표현, 다른 언론 보도 없음."},
+// ===== 시나리오: 분기마다 뉴스 4건(사업 3 + 증시 1), 모든 팀 동일 =====
+// real 진짜 여부 | d,c,ret: 실제 수요배수·원가배수·펀드수익률 | cd,cc,cr: 기사가 주장하는 영향
+const N=(o)=>Object.assign({d:1,c:1,ret:0,cd:1,cc:1,cr:0,attach:""},o);
+const SCENARIO=[
+ {name:"1분기", news:[
+  N({real:true,cat:"demand",d:1.15,cd:1.15,src:"한빛경제신문",by:"김서윤 기자",time:"2027.01.06 09:12",url:"hanbitnews.com/eco/2701",
+   title:"다회용 컵 할인 전국 확대… 텀블러 수요 15% 증가 전망",
+   body:["환경부(가상)는 6일 정례 브리핑에서 카페 다회용 컵 할인 제도를 다음 달부터 전국 프랜차이즈 매장으로 확대한다고 밝혔다. 개인 컵을 가져오면 음료 가격에서 300원을 깎아 주는 방식이다.","지난해 시범 지역에서는 제도 시행 뒤 텀블러 판매가 평균 14~16% 늘었다. 업계는 이번 분기 전국 텀블러 수요가 약 15% 늘 것으로 본다."],
+   facts:["시행: 다음 달부터 전국 프랜차이즈","할인액: 음료 1잔당 300원","시범 지역 텀블러 판매 +14~16%"],
+   why:"공식 브리핑·기자 실명·정상 도메인, 시범 사업 수치까지 구체적."}),
+  N({real:true,cat:"cost",c:0.95,cc:0.95,src:"산업일보",by:"박도현 기자",time:"2027.01.08 14:30",url:"sanupilbo.kr/2701-08",
+   title:"스테인리스 시세 3개월 연속 하락… 생산원가 5% 절감",
+   body:["국제 스테인리스 시세가 3개월 연속 떨어지며 t당 가격이 지난해 고점보다 12% 낮아졌다.","텀블러 원가에서 금속 원자재 비중은 약 40%다. 업계는 이번 분기 개당 생산원가가 약 5% 줄어들 것으로 추산했다."],
+   facts:["스테인리스 시세: 고점 대비 −12%","원가 중 금속 비중: 약 40%","개당 생산원가: 약 −5%"],
+   why:"구체적 기간·비중·계산 근거가 있고 다른 통계와 일치."}),
+  N({real:false,cat:"demand",cd:1.3,src:"SNS 캡처 이미지",by:"작성자 미상",time:"날짜 없음",url:"(링크 없음)",
+   title:"[단독] 경쟁사 '써모라인' 다음 달 파산 확정!!",
+   attach:"🖼️ 첨부: 메신저 대화 캡처 이미지 1장 (대화 상대 이름 가려짐)",
+   body:["'써모라인 다니는 친구한테 들었는데 다음 달 파산 확정이래요!!' 라는 메신저 캡처가 퍼지고 있다.","글쓴이는 써모라인 고객이 전부 넘어오면 수요가 30%는 늘 테니, 지금 생산을 최대로 늘려야 한다고 주장한다."],
+   facts:["근거: 익명 지인의 말","주장: 수요 +30%"],
+   why:"출처·날짜 없음, '확정!!' 같은 단정 표현, 공시·언론 보도 없음."}),
+  N({real:true,cat:"market",ret:0.05,cr:0.05,src:"한빛경제신문",by:"정민재 기자",time:"2027.01.09 16:05",url:"hanbitnews.com/fin/2701",
+   title:"한국은행(가상) 금리 인하 시사… 증시 상승 기대",
+   body:["한국은행(가상) 총재가 9일 기자간담회에서 다음 회의 때 기준금리 인하를 검토하겠다고 밝혔다.","증권가는 금리 인하 기대감에 이번 분기 주식형 펀드 수익률을 평균 4~6%로 전망했다."],
+   facts:["기준금리 인하 시사 (공식 기자간담회)","주식형 펀드 전망 수익률: +4~6%"],
+   why:"공식 기자간담회 발언 인용, 정상 도메인."}),
  ]},
- { name:"2분기", news:[
-  {real:false,d:1,c:1,cd:0.5,cc:1,src:"유튜브 쇼츠",by:"채널 '오늘의정책'",time:"2027.03.30",url:"youtube.com/shorts/…",
-   title:"[영상] 정부 '금속 텀블러 내년부터 사용 금지' 발표",body:"장관이 '내년부터 금속 텀블러 사용을 금지한다'고 말하는 영상이 퍼지고 있다. 사실이라면 텀블러 수요는 절반으로 줄어든다.",
-   why:"AI 합성 영상: 입 모양과 음성 불일치, 정부 브리핑 기록 없음."},
-  {real:true,d:1.2,c:1,cd:1.2,cc:1,src:"캠퍼스타임즈",by:"이하은 기자",time:"2027.03.02 10:00",url:"campustimes.co.kr/0302",
-   title:"개강 시즌 캠퍼스 굿즈·텀블러 판매 급증",body:"주요 대학가 매장의 개강 2주 텀블러 판매량이 전년보다 20% 늘었다. 신입생 굿즈 수요가 몰린 영향으로, 이번 분기 내내 이어질 전망이다.",
-   why:"기자 실명, 구체적 수치·기간, 정상 도메인."},
-  {real:true,d:1,c:1.08,cd:1,cc:1.08,src:"한빛경제신문",by:"정민재 기자",time:"2027.03.15 08:40",url:"hanbitnews.com/eco/2703",
-   title:"택배 운임 8% 인상… 제조업 물류비 부담",body:"주요 택배사 3곳이 다음 달부터 기업 고객 운임을 평균 8% 올린다고 공지했다. 배송비를 포함한 개당 원가가 그만큼 오른다.",
-   why:"기업 공식 공지 인용, 여러 매체 보도."},
+ {name:"2분기", news:[
+  N({real:false,cat:"demand",cd:0.5,src:"유튜브 쇼츠",by:"채널 '오늘의정책'",time:"2027.03.30",url:"youtube.com/shorts/…",
+   title:"[영상] 정부 '금속 텀블러 내년부터 사용 금지' 발표",
+   attach:"🎬 첨부: 38초 영상 — 장관 얼굴, 입 모양이 말소리와 0.5초쯤 어긋남, 배경 현수막 글자가 뭉개짐",
+   body:["장관이 브리핑룸에서 '금속 텀블러는 미세 금속 성분 우려로 내년부터 사용을 금지한다'고 말하는 영상이 퍼지고 있다.","영상 설명란에는 '텀블러 회사 다 망함, 공유 필수'라고 적혀 있다. 사실이라면 텀블러 수요는 절반으로 줄어든다."],
+   facts:["출처: 개인 유튜브 채널","주장: 수요 −50%"],
+   why:"AI 합성 영상: 입 모양 불일치·배경 글자 깨짐, 부처 공식 브리핑 기록 없음."}),
+  N({real:true,cat:"demand",d:1.2,cd:1.2,src:"캠퍼스타임즈",by:"이하은 기자",time:"2027.03.02 10:00",url:"campustimes.co.kr/0302",
+   title:"개강 2주 대학가 텀블러 판매 20% 증가",
+   body:["서울 주요 대학 10곳 주변 매장 판매 자료에 따르면, 개강 2주 동안 텀블러 판매량이 지난해보다 20% 늘었다.","신입생 굿즈 수요와 교내 카페 다회용 컵 할인이 겹친 영향으로, 업계는 이번 분기 내내 증가세가 이어질 것으로 본다."],
+   facts:["조사: 대학 10곳 주변 매장","판매량: 전년 대비 +20%"],
+   why:"조사 범위·수치가 구체적, 기자 실명, 정상 도메인."}),
+  N({real:true,cat:"cost",c:1.08,cc:1.08,src:"한빛경제신문",by:"정민재 기자",time:"2027.03.15 08:40",url:"hanbitnews.com/eco/2703",
+   title:"택배 3사 기업 운임 8% 인상… 개당 원가 부담↑",
+   body:["주요 택배사 3곳이 다음 달부터 기업 고객 운임을 평균 8% 올린다고 공지했다. 유류비와 인건비 상승이 이유다.","배송비를 원가에 포함하는 소비재 업체는 개당 원가가 약 8% 오를 것으로 보인다."],
+   facts:["운임 인상: 평균 +8% (각 사 공지)","소비재 개당 원가: 약 +8%"],
+   why:"기업 공식 공지 인용, 여러 매체 동시 보도."}),
+  N({real:false,cat:"market",cr:0.2,src:"주식 리딩방 메시지",by:"'수익보장 VIP방'",time:"2027.03.20",url:"(오픈채팅 캡처)",
+   title:"🚀 다음 주 코스피 20% 폭등 확정, 지금 전부 넣으세요",
+   attach:"🖼️ 첨부: 수익률 인증 캡처 (계좌 정보 모두 가려짐)",
+   body:["'내부 정보 입수!! 다음 주 대형 호재 발표로 증시 20% 폭등 확정. 지금 안 사면 평생 후회합니다.'","메시지 끝에는 유료 VIP방 가입 링크가 붙어 있다."],
+   facts:["주장: 펀드 수익률 +20%","근거: '내부 정보' (출처 없음)"],
+   why:"수익 보장·'확정' 표현, 유료방 가입 유도, 근거 없음 → 전형적 투자 사기 수법."}),
  ]},
- { name:"3분기", news:[
-  {real:true,d:1.3,c:1,cd:1.3,cc:1,src:"기상청(가상) 보도자료",by:"예보국",time:"2027.06.20 11:00",url:"weather.go.kr(가상)",
-   title:"올여름 평년보다 덥다… 폭염일수 증가 예상",body:"기상청(가상)은 3개월 전망에서 올여름 폭염일수가 평년보다 크게 늘 것으로 예보했다. 유통업계는 보냉 텀블러 수요가 30% 가까이 늘 것으로 본다.",
-   why:"공공기관 보도자료, 공식 도메인."},
-  {real:true,d:0.85,c:1,cd:0.85,cc:1,src:"산업일보",by:"박도현 기자",time:"2027.06.25 15:10",url:"sanupilbo.kr/2706-25",
-   title:"써모라인, 신제품 출시하며 가격 20% 인하",body:"경쟁사 써모라인이 보급형 신제품을 기존보다 20% 싼 가격에 출시했다. 업계는 중소 브랜드의 텀블러 수요가 15% 줄어들 것으로 예상한다.",
-   why:"기업 보도자료 인용. 경쟁 심화로 우리 수요 감소."},
-  {real:false,d:1,c:1,cd:0.6,cc:1,src:"한빛뉴스",by:"온라인뉴스팀",time:"2027.07.01",url:"hanbit-news.co/breaking",
-   title:"[속보] 구아귀 컴퍼니 텀블러서 유해물질 검출?",body:"'국제소재안전연구원'이 구아귀 컴퍼니 텀블러에서 유해물질을 검출했다는 기사가 퍼지고 있다. 사실이라면 수요가 40% 줄어든다.",
-   why:"도메인 사칭(hanbitnews.com ≠ hanbit-news.co), 검사 기관 실체 없음, 제목 끝 물음표."},
+ {name:"3분기", news:[
+  N({real:true,cat:"demand",d:1.3,cd:1.3,src:"기상청(가상) 보도자료",by:"예보국",time:"2027.06.20 11:00",url:"weather.go.kr(가상)",
+   title:"올여름 폭염일수 평년 2배 전망… 보냉 텀블러 수요 30%↑",
+   body:["기상청(가상)은 3개월 전망에서 올여름 폭염일수가 평년(10.5일)의 약 2배에 이를 것으로 예보했다.","유통업계는 폭염이 심했던 해에 보냉 텀블러 판매가 25~35% 늘었던 점을 들어, 이번 분기 수요가 30% 가까이 늘 것으로 본다."],
+   facts:["폭염일수 전망: 평년의 약 2배","과거 폭염 해 판매: +25~35%"],
+   why:"공공기관 보도자료, 공식 도메인, 과거 자료와 비교."}),
+  N({real:true,cat:"demand",d:0.85,cd:0.85,src:"산업일보",by:"박도현 기자",time:"2027.06.25 15:10",url:"sanupilbo.kr/2706-25",
+   title:"경쟁사 써모라인, 신제품 20% 싸게 출시",
+   body:["업계 1위 써모라인이 보급형 신제품을 기존 제품보다 20% 낮은 19,900원에 출시했다.","시장조사업체는 가격 경쟁이 심해지며 중소 브랜드의 이번 분기 수요가 15%가량 줄어들 것으로 내다봤다."],
+   facts:["써모라인 신제품: 19,900원 (−20%)","중소 브랜드 수요 전망: 약 −15%"],
+   why:"기업 보도자료와 조사업체 전망 인용. 경쟁 심화로 우리 수요 감소."}),
+  N({real:false,cat:"demand",cd:0.6,src:"한빛뉴스",by:"온라인뉴스팀",time:"2027.07.01",url:"hanbit-news.co/breaking",
+   title:"[속보] 구아귀 컴퍼니 텀블러서 유해물질 검출?",
+   body:["'국제소재안전연구원' 검사 결과 구아귀 컴퍼니 텀블러에서 기준치를 넘는 유해물질이 나왔다는 주장이 제기됐다.","기사에는 검사 일시, 검사 기준, 연구원 연락처가 나와 있지 않다. 사실이라면 수요가 40% 줄어든다."],
+   facts:["주장: 수요 −40%","검사 기관: 검색되지 않음"],
+   why:"도메인 사칭(진짜는 hanbitnews.com), 실체 없는 기관, 제목 끝 물음표."}),
+  N({real:true,cat:"market",ret:-0.08,cr:-0.08,src:"산업일보",by:"최유진 기자",time:"2027.06.28 17:20",url:"sanupilbo.kr/2706-28",
+   title:"美 경기 침체 우려에 글로벌 증시 하락… 펀드 손실 경고",
+   body:["미국(가상) 2분기 성장률이 시장 예상보다 크게 낮게 나오며 글로벌 증시가 일제히 떨어졌다.","증권가는 이번 분기 국내 주식형 펀드가 평균 6~10% 손실을 볼 수 있다고 경고했다."],
+   facts:["미 성장률 예상치 하회 (공식 발표)","주식형 펀드 전망: −6~10%"],
+   why:"공식 통계 발표 인용, 기자 실명, 정상 도메인."}),
  ]},
- { name:"4분기", news:[
-  {real:true,d:1,c:1.2,cd:1,cc:1.2,src:"한빛경제신문",by:"김서윤 기자",time:"2027.09.03 09:00",url:"hanbitnews.com/eco/2709",
-   title:"니켈 공급 차질… 스테인리스 가격 20% 급등",body:"주요 산지의 니켈 공급 차질로 스테인리스 가격이 한 달 새 20% 올랐다. 텀블러 개당 생산원가도 약 20% 오를 전망이다.",
-   why:"기자 실명, 정상 도메인, 국제 시세와 일치."},
-  {real:false,d:1,c:1,cd:1.8,cc:1,src:"팬 커뮤니티 게시글",by:"익명",time:"2027.09.10",url:"(커뮤니티 캡처)",
-   title:"아이돌 '루미' 공항 패션에 구아귀 컴퍼니 텀블러 포착!! 품절 각",body:"인기 아이돌 '루미'가 공항에서 구아귀 컴퍼니 텀블러를 든 사진이 퍼지고 있다. 팬들 사이에서는 수요가 80% 늘어 품절될 거라는 말이 돈다.",
-   why:"AI 합성 사진: 손가락 6개, 배경 글자 깨짐, 원본 사진 없음."},
-  {real:true,d:0.9,c:1,cd:0.9,cc:1,src:"통계포털(가상)",by:"경제통계팀",time:"2027.09.15 12:00",url:"stats.go.kr(가상)",
-   title:"3분기 소매판매 2.1% 감소… 소비 둔화",body:"3분기 생활용품 소매판매가 전 분기보다 2.1% 줄었다. 업계는 다음 분기 텀블러 수요가 10% 정도 줄 것으로 본다.",
-   why:"공공 통계, 공식 도메인."},
+ {name:"4분기", news:[
+  N({real:true,cat:"cost",c:1.2,cc:1.2,src:"한빛경제신문",by:"김서윤 기자",time:"2027.09.03 09:00",url:"hanbitnews.com/eco/2709",
+   title:"니켈 공급 차질에 스테인리스 20% 급등… 원가 비상",
+   body:["주요 니켈 산지의 광산 파업으로 공급이 막히며 스테인리스 가격이 한 달 새 20% 올랐다.","업계는 재고 원료가 바닥나는 이번 분기부터 텀블러 개당 원가가 약 20% 오를 것으로 본다."],
+   facts:["스테인리스 가격: 한 달 +20%","개당 원가 전망: 약 +20%"],
+   why:"기자 실명, 정상 도메인, 국제 시세와 일치."}),
+  N({real:false,cat:"demand",cd:1.8,src:"팬 커뮤니티 게시글",by:"익명",time:"2027.09.10",url:"(커뮤니티 캡처)",
+   title:"아이돌 '루미' 공항 패션에 구아귀 텀블러 포착!! 품절 각",
+   attach:"🖼️ 첨부: 공항 사진 1장 — 텀블러 든 손의 손가락이 6개, 뒤쪽 안내판 글자가 알아볼 수 없게 뭉개짐",
+   body:["인기 아이돌 '루미'가 공항에서 구아귀 컴퍼니 텀블러를 든 사진이 커뮤니티에 올라왔다.","팬들 사이에서는 '이거 품절 각'이라며 수요가 80% 늘 것이라는 말이 돈다. 소속사 공식 SNS에는 관련 사진이 없다."],
+   facts:["주장: 수요 +80%","원본 사진·촬영자: 확인 불가"],
+   why:"AI 합성 사진: 손가락 6개·배경 글자 깨짐, 소속사 공식 채널에 없음."}),
+  N({real:true,cat:"demand",d:0.9,cd:0.9,src:"통계포털(가상)",by:"경제통계팀",time:"2027.09.15 12:00",url:"stats.go.kr(가상)",
+   title:"소매판매 2.1% 감소… 생활용품 소비 위축",
+   body:["3분기 생활용품 소매판매가 전 분기보다 2.1% 줄었다. 고물가로 가계가 지출을 줄인 영향이다.","업계는 텀블러 같은 비필수 생활용품 수요가 다음 분기 10% 정도 줄 것으로 본다."],
+   facts:["생활용품 소매판매: −2.1% (공식 통계)","텀블러 수요 전망: 약 −10%"],
+   why:"공공 통계, 공식 도메인."}),
+  N({real:true,cat:"market",ret:0.06,cr:0.06,src:"한빛경제신문",by:"정민재 기자",time:"2027.09.20 15:40",url:"hanbitnews.com/fin/2709",
+   title:"반도체 수출 호조에 증시 반등… 펀드 수익률 회복",
+   body:["9월 반도체 수출이 전년 대비 18% 늘었다는 관세청(가상) 발표 뒤 증시가 반등했다.","증권가는 이번 분기 주식형 펀드 수익률을 평균 5~7%로 내다봤다."],
+   facts:["반도체 수출: +18% (관세청 발표)","주식형 펀드 전망: +5~7%"],
+   why:"공식 수출 통계 인용, 정상 도메인."}),
  ]},
- { name:"5분기", news:[
-  {real:true,d:1.15,c:1,cd:1.15,cc:1,src:"캠퍼스타임즈",by:"이하은 기자",time:"2027.12.01 10:20",url:"campustimes.co.kr/1201",
-   title:"기업 단체 기념품 박람회 개최… 맞춤 텀블러 주문 몰려",body:"연말 기업 기념품 박람회 참가 문의가 작년보다 크게 늘었다. 단체 맞춤 주문이 몰려 텀블러 수요가 15% 늘 것으로 보인다.",
-   why:"행사 공식 발표 인용, 기자 실명."},
-  {real:false,d:1,c:1,cd:1,cc:1.5,src:"재테크 카페 글",by:"닉네임 '환율도사'",time:"2027.12.03",url:"(카페 캡처)",
-   title:"환율 폭등! 수입 부품 가격 다음 달 3배 된다",body:"다음 달부터 수입 부품 가격이 3배로 뛴다는 글이 퍼지고 있다. 작성자는 원가가 50% 이상 오르니 지금 가격을 크게 올려야 한다고 주장한다.",
-   why:"근거 없는 과장 수치, 개인 커뮤니티 글, 언론·통계 보도 없음."},
-  {real:false,d:1,c:1,cd:1.3,cc:1,src:"영상 클립",by:"채널 '업계소식'",time:"2027.12.05",url:"youtube.com/…",
-   title:"[영상] 써모라인 대표 '우리 제품 불량 맞다' 시인",body:"써모라인 대표가 '우리 제품 불량이 맞다'고 인정하는 영상이 퍼지고 있다. 써모라인 고객이 넘어오면 수요가 30% 늘 것이라는 분석이 붙었다.",
-   why:"딥페이크: 눈 깜빡임 부자연스러움, 회사 공식 채널에 없음."},
+ {name:"5분기", news:[
+  N({real:true,cat:"demand",d:1.15,cd:1.15,src:"캠퍼스타임즈",by:"이하은 기자",time:"2027.12.01 10:20",url:"campustimes.co.kr/1201",
+   title:"기업 기념품 박람회 문의 2배… 맞춤 텀블러 주문 몰려",
+   body:["다음 주 열리는 기업 기념품 박람회 참가 문의가 작년의 2배로 늘었다.","주최 측은 단체 맞춤 텀블러 주문이 몰려 이번 분기 텀블러 수요가 15%가량 늘 것으로 봤다."],
+   facts:["박람회 참가 문의: 작년의 2배","텀블러 수요 전망: 약 +15%"],
+   why:"행사 주최 측 공식 발표 인용, 기자 실명."}),
+  N({real:false,cat:"cost",cc:1.5,src:"재테크 카페 글",by:"닉네임 '환율도사'",time:"2027.12.03",url:"(카페 캡처)",
+   title:"환율 폭등! 수입 부품 가격 다음 달 3배 된다",
+   body:["'믿을 만한 무역 회사 지인'에 따르면 다음 달부터 수입 부품 가격이 3배로 뛴다고 한다.","글쓴이는 원가가 50% 이상 오르니 지금 판매 가격을 크게 올려야 한다고 주장한다. 실제 환율 자료는 첨부되지 않았다."],
+   facts:["주장: 원가 +50%","근거: '지인' 발언"],
+   why:"근거 없는 과장 수치, 개인 커뮤니티 글, 환율 통계·언론 보도 없음."}),
+  N({real:false,cat:"demand",cd:1.3,src:"영상 클립",by:"채널 '업계소식'",time:"2027.12.05",url:"youtube.com/…",
+   title:"[영상] 써모라인 대표 '우리 제품 불량 맞다' 시인",
+   attach:"🎬 첨부: 25초 영상 — 눈을 거의 깜빡이지 않고, 얼굴 경계가 흐릿하게 번짐",
+   body:["써모라인 대표가 '보온 기능 불량이 맞다, 전량 리콜하겠다'고 말하는 영상이 퍼지고 있다.","영상에는 '써모라인 고객이 다 넘어오면 수요 30% 증가'라는 자막이 붙었다. 써모라인 공식 채널에는 리콜 공지가 없다."],
+   facts:["주장: 수요 +30%","회사 공식 공지: 없음"],
+   why:"딥페이크: 눈 깜빡임 부자연스러움·얼굴 경계 번짐, 공식 공지 없음."}),
+  N({real:false,cat:"market",cr:-0.5,ret:0.04,src:"유튜브 영상",by:"채널 '머니인사이드'",time:"2027.12.06",url:"youtube.com/watch?…",
+   title:"[영상] 유명 투자자 'AI 거품 붕괴, 다음 달 증시 반토막'",
+   attach:"🎬 첨부: 1분 영상 — 목소리에 기계음이 섞이고, 손 동작이 화면과 맞지 않음",
+   body:["유명 투자자가 'AI 거품이 다음 달 터져 증시가 반토막 난다'고 말하는 영상이 퍼지고 있다.","해당 투자자의 공식 SNS에는 이런 발언이 없고, 실제 증권가 전망은 '소폭 상승'이다."],
+   facts:["주장: 펀드 수익률 −50%","본인 공식 채널: 발언 없음"],
+   why:"AI 음성·영상 합성, 본인 공식 채널에 없음, 극단적 수치."}),
  ]},
- { name:"6분기", news:[
-  {real:true,d:1.35,c:1,cd:1.35,cc:1,src:"한빛경제신문",by:"정민재 기자",time:"2028.01.05 09:00",url:"hanbitnews.com/eco/2801",
-   title:"연말·설 선물 시즌 생활용품 매출 증가 전망",body:"유통업계는 연말·설 선물 시즌 텀블러·보온병 매출이 35% 늘 것으로 내다봤다. 대형마트 3사가 선물 세트 물량을 늘렸다.",
-   why:"기자 실명, 업계 다수 인용, 정상 도메인."},
-  {real:true,d:1,c:0.92,cd:1,cc:0.92,src:"산업일보",by:"박도현 기자",time:"2028.01.07 13:00",url:"sanupilbo.kr/2801-07",
-   title:"원자재 가격 하락 전환… 제조원가 부담 완화",body:"공급 차질이 풀리며 스테인리스 가격이 하락세로 돌아섰다. 텀블러 개당 생산원가가 약 8% 내려갈 전망이다.",
-   why:"이전 보도와 흐름이 이어지며 시세와 일치."},
-  {real:true,d:1,c:1,cd:1,cc:1,src:"팩트체크센터(가상)",by:"검증팀",time:"2028.01.08 10:00",url:"factcheck.or.kr(가상)",
-   title:"[팩트체크] SNS 확산 '텀블러 세균 범벅' 주장, 사실 아냐",body:"SNS에서 퍼진 '텀블러 세균' 주장은 실험 조건을 왜곡한 것으로 확인됐다. 업계는 시장 수요에 변화가 없을 것으로 본다.",
-   why:"진짜 기사지만 시장 영향은 없음. 자극적 주제라고 모두 가짜는 아님."},
+ {name:"6분기", news:[
+  N({real:true,cat:"demand",d:1.35,cd:1.35,src:"한빛경제신문",by:"정민재 기자",time:"2028.01.05 09:00",url:"hanbitnews.com/eco/2801",
+   title:"설 선물 시즌 텀블러·보온병 매출 35% 증가 전망",
+   body:["대형마트 3사는 설 선물 세트 물량을 작년보다 30% 이상 늘렸다.","유통업계는 텀블러·보온병 매출이 35% 늘 것으로 내다봤다. 생산 능력이 부족한 업체는 품절이 날 수 있다는 분석도 나온다."],
+   facts:["선물 세트 물량: +30% 이상","텀블러·보온병 매출 전망: +35%"],
+   why:"기자 실명, 업계 다수 인용, 정상 도메인."}),
+  N({real:true,cat:"cost",c:0.92,cc:0.92,src:"산업일보",by:"박도현 기자",time:"2028.01.07 13:00",url:"sanupilbo.kr/2801-07",
+   title:"니켈 공급 정상화… 스테인리스 하락, 원가 8% 절감",
+   body:["광산 파업이 끝나며 니켈 공급이 정상화되고 스테인리스 가격이 하락세로 돌아섰다.","업계는 이번 분기 텀블러 개당 원가가 약 8% 내려갈 것으로 본다."],
+   facts:["니켈 공급 정상화","개당 원가 전망: 약 −8%"],
+   why:"4분기 보도와 흐름이 이어지며 시세와 일치."}),
+  N({real:true,cat:"demand",src:"팩트체크센터(가상)",by:"검증팀",time:"2028.01.08 10:00",url:"factcheck.or.kr(가상)",
+   title:"[팩트체크] 'SNS 텀블러 세균 범벅' 주장, 사실 아냐",
+   body:["SNS에서 퍼진 '텀블러 세균 범벅' 실험 영상은 일주일간 세척하지 않은 텀블러를 쓴 것으로 확인됐다.","전문가들은 매일 세척하면 문제가 없다고 설명했다. 업계는 시장 수요에 변화가 없을 것으로 본다."],
+   facts:["실험 조건 왜곡 확인","시장 영향: 없음"],
+   why:"진짜 기사지만 시장 영향은 없음. 자극적인 주제라고 모두 가짜는 아님."}),
+  N({real:true,cat:"market",ret:0.05,cr:0.05,src:"한빛경제신문",by:"최유진 기자",time:"2028.01.10 16:30",url:"hanbitnews.com/fin/2801",
+   title:"배당 시즌 앞두고 증시 강세… 펀드 수익률 5% 전망",
+   body:["기업들의 배당 확대 발표가 이어지며 증시가 강세를 보이고 있다.","증권가는 이번 분기 주식형 펀드 수익률을 평균 4~6%로 전망했다."],
+   facts:["배당 확대 공시 증가","주식형 펀드 전망: +4~6%"],
+   why:"기업 공시 근거, 기자 실명, 정상 도메인."}),
  ]},
 ];
 
-const BASE_DEMAND=1000, BASE_PRICE=25000, BASE_COST=10000, HOLD=1000;
-const START_CASH=20000000, TOKENS=3, JPT=200000, SAFE_COST=13000; // SAFE_COST: 원가 최대 변동을 감안한 생산 한도 계산용
+// ===== 경영 모델 =====
+const BASE_DEMAND=1000, BASE_PRICE=25000, BASE_COST=10000, HOLD=1000, SAFE_COST=13000;
+const START_CASH=20000000, START_CAP=1500, TOKENS=3, JPT=200000, CAPEX=8000000, CAPEX_ADD=500, ANALYSIS_SEC=600;
 const $=id=>document.getElementById(id);
 const man=n=>(n<0?"−":"")+Math.round(Math.abs(n)/10000).toLocaleString("ko-KR")+"만 원";
+const sman=n=>(n>0?"+":"")+man(n);
 const num=n=>Math.round(n).toLocaleString("ko-KR");
-let S, closed=false;
+const CAT={demand:["🛒","수요"],cost:["⚙️","원가"],market:["📈","증시"]};
+let S, closed=false, locked=true, timerId=null, left=ANALYSIS_SEC, openKey=null;
 
-function demandFor(price,mkt,mult){ return Math.round(BASE_DEMAND*mult*Math.pow(BASE_PRICE/price,1.8)*(1+0.35*Math.sqrt(mkt/500))); }
-function actual(r){ let d=1,c=1; SCENARIO[r].news.forEach(n=>{ if(n.real){d*=n.d;c*=n.c;} }); return {d,c}; }
-function believed(r){ let d=1,c=1; SCENARIO[r].news.forEach((n,i)=>{ if(S.picks[r+"-"+i]==="real"){d*=n.cd;c*=n.cc;} }); return {d,c}; }
+function demandFor(price,mkt,mult,q){ return Math.round(BASE_DEMAND*mult*Math.pow(BASE_PRICE/price,1.8)*(1+0.35*Math.sqrt(mkt/500))*(1+0.04*q)); }
+function actual(r){ let d=1,c=1,ret=0; SCENARIO[r].news.forEach(n=>{ if(n.real){d*=n.d;c*=n.c;ret+=n.ret;} if(!n.real&&n.ret) ret+=n.ret; }); return {d,c,ret}; }
+function believed(r){ let d=1,c=1,ret=0; SCENARIO[r].news.forEach((n,i)=>{ if(S.picks[r+"-"+i]==="real"){d*=n.cd;c*=n.cc;ret+=n.cr;} }); return {d,c,ret}; }
 function impactText(n){
-  const parts=[];
-  if(n.cd!==1) parts.push(`수요 ${n.cd>1?"▲":"▼"}${Math.round(Math.abs(n.cd-1)*100)}%`);
-  if(n.cc!==1) parts.push(`원가 ${n.cc>1?"▲":"▼"}${Math.round(Math.abs(n.cc-1)*100)}%`);
-  if(!parts.length) return {cls:"none",t:"사실이라면: 시장 영향 없음"};
-  const good=(n.cd>1)||(n.cc<1);
-  return {cls:good?"up":"down",t:"사실이라면: "+parts.join(" · ")};
+  const p=[];
+  if(n.cd!==1) p.push(`수요 ${n.cd>1?"▲":"▼"}${Math.round(Math.abs(n.cd-1)*100)}%`);
+  if(n.cc!==1) p.push(`원가 ${n.cc>1?"▲":"▼"}${Math.round(Math.abs(n.cc-1)*100)}%`);
+  if(n.cr!==0) p.push(`펀드 수익률 ${n.cr>0?"+":"−"}${Math.round(Math.abs(n.cr)*100)}%`);
+  if(!p.length) return {cls:"none",t:"이 기사가 사실이라면: 시장 영향 없음"};
+  const good=n.cd>1||n.cc<1||n.cr>0;
+  return {cls:good?"up":"down",t:"이 기사가 사실이라면: "+p.join(" · ")};
 }
 
-function reset(){ S={round:0,cash:START_CASH,inv:0,tokens:TOKENS,judge:0,picks:{},checked:{},hist:[]}; render(); }
+function reset(){ S={round:0,cash:START_CASH,inv:0,cap:START_CAP,q:0,tokens:TOKENS,judge:0,picks:{},checked:{},hist:[],pendingCap:0,pendingQ:0}; startRound(); }
+
+function startRound(){
+  closed=false; locked=true; left=ANALYSIS_SEC;
+  $("rd").value=0; $("capex").checked=false; $("fund").value=0;
+  $("guide").open = S.round===0;
+  clearInterval(timerId);
+  timerId=setInterval(()=>{ if(!locked) return; left--; if(left<=0){ unlock(); } paintTimer(); },1000);
+  render();
+}
+function paintTimer(){
+  const t=`${String(Math.floor(Math.max(left,0)/60)).padStart(2,"0")}:${String(Math.max(left,0)%60).padStart(2,"0")}`;
+  $("lockTimer").textContent=t; $("timer").textContent=locked?"⏱ "+t:"";
+}
+function unlock(){ locked=false; clearInterval(timerId); $("lock").style.display="none"; renderSteps(); paintTimer(); }
+$("unlockBtn").onclick=unlock;
 
 function renderTop(){
   $("timeline").innerHTML=SCENARIO.map((s,i)=>{
-    const h=S.hist[i];
-    const cls=i<S.round?"done":(i===S.round?"now":"");
-    const sub=h?`<small>${h.profit>=0?"+":""}${man(h.profit)}</small>`:(i===S.round?"<small>진행 중</small>":"<small>&nbsp;</small>");
+    const h=S.hist[i], cls=i<S.round?"done":(i===S.round?"now":"");
+    const sub=h?`<small>${sman(h.net)}</small>`:(i===S.round?"<small>진행 중</small>":"<small>&nbsp;</small>");
     return `<div class="q ${cls}">${s.name}${sub}</div>`;
   }).join("");
   $("kCash").textContent=man(S.cash);
   $("kInv").textContent=num(S.inv)+"개";
-  $("kTok").innerHTML=Array.from({length:TOKENS},(_,i)=>`<span class="${i<S.tokens?"":"off"}">🔍</span>`).join("")+` <small style="font-size:13px;color:var(--muted)">${S.tokens}/${TOKENS}</small>`;
-  $("kJudge").innerHTML=`<span class="${S.judge>=0?"pos":"neg"}">${S.judge>=0?"+":""}${man(S.judge)}</span>`;
+  $("kCap").textContent=num(S.cap)+"개";
+  $("kQ").textContent=S.q+(S.q?` (+${S.q*4}%)`:"");
+  $("kTok").innerHTML=Array.from({length:TOKENS},(_,i)=>`<span class="${i<S.tokens?"":"off"}">🔍</span>`).join("");
+  $("kJudge").innerHTML=`<span class="${S.judge>=0?"pos":"neg"}">${sman(S.judge)}</span>`;
 }
 function renderSteps(){
-  const sc=SCENARIO[S.round]; const judged=sc.news.every((n,i)=>S.picks[S.round+"-"+i]);
-  $("st1").className="step "+(judged?"ok":"on");
-  $("st2").className="step "+(judged&&!closed?"on":"");
+  const sc=SCENARIO[S.round], judged=sc.news.filter((n,i)=>S.picks[S.round+"-"+i]).length;
+  $("st1").className="step "+(locked?"on":"ok");
+  $("st1").querySelector("span").textContent=`뉴스 분석·진위 판정 (${judged}/${sc.news.length})`;
+  $("st2").className="step "+(!locked&&!closed?"on":"");
   $("st3").className="step "+(closed?"on":"");
+  $("lock").style.display=locked?"flex":"none";
+  paintTimer();
 }
 
 function render(){
-  closed=false; renderTop(); $("guide").open = S.round===0;
+  renderTop();
   const r=S.round, sc=SCENARIO[r];
-  $("newsTitle").textContent=`${sc.name} 뉴스 3건`;
+  $("newsTitle").textContent=`${sc.name} 뉴스 ${sc.news.length}건`;
   $("newsList").innerHTML=sc.news.map((n,i)=>{
-    const k=r+"-"+i, p=S.picks[k], ck=S.checked[k], im=impactText(n);
-    return `<div class="news ${p?"p-"+p:""}">
-      <div class="meta"><span class="chip">📍 ${n.src}</span><span class="chip">✍️ ${n.by}</span><span class="chip">🕒 ${n.time}</span><span class="chip url">🔗 ${n.url}</span></div>
-      <h3>${n.title}</h3><p>${n.body}</p>
-      <div class="impact ${im.cls}">${im.t}</div>
-      <div class="judge">
-        <button class="jb real ${p==="real"?"sel":""}" data-k="${k}" data-v="real" ${ck?"disabled":""}>✅ 진짜</button>
-        <button class="jb fake ${p==="fake"?"sel":""}" data-k="${k}" data-v="fake" ${ck?"disabled":""}>❌ 가짜</button>
-        <button class="jb chk" data-c="${k}" ${ck||S.tokens<=0?"disabled":""}>🔍 확인</button>
-      </div>
-      ${ck?`<div class="verdict ${n.real?"real":"fake"}"><b>${n.real?"✅ 사실로 확인됨":"❌ 가짜뉴스로 확인됨"}</b> — ${n.why}</div>`:""}
-    </div>`;
+    const k=r+"-"+i, p=S.picks[k], c=CAT[n.cat];
+    return `<button class="nitem ${p?"p-"+p:""}" data-open="${i}">
+      <div class="cat ${n.cat}">${c[0]}</div>
+      <div class="nmain"><div class="t">${n.title}</div><div class="s">${c[1]} · ${n.src} · ${n.time}</div></div>
+      <span class="status ${p||""}">${p?(p==="real"?"진짜":"가짜"):"미판정"}</span><span class="more">›</span>
+    </button>`;
   }).join("");
-  document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{ if(closed)return; S.picks[b.dataset.k]=b.dataset.v; render(); });
-  document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{
-    if(closed||S.tokens<=0)return;
-    const k=b.dataset.c,[rr,ii]=k.split("-").map(Number);
-    S.tokens--; S.checked[k]=true; S.picks[k]=SCENARIO[rr].news[ii].real?"real":"fake"; render();
-  });
+  document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openNews(+b.dataset.open));
   renderSteps(); update();
 }
 
-function inputs(){ return {price:+$("price").value, mkt:+$("mkt").value, prod:Math.max(0,Math.floor(+$("prod").value||0))}; }
-function maxProd(mkt){ return Math.max(0,Math.floor((S.cash-mkt*10000)/SAFE_COST/50)*50); }
+function openNews(i){
+  const r=S.round, n=SCENARIO[r].news[i], k=r+"-"+i, p=S.picks[k], ck=S.checked[k], im=impactText(n), c=CAT[n.cat];
+  openKey=i;
+  $("nSheet").innerHTML=`
+    <button class="x" id="nClose">✕</button>
+    <div class="paper">
+      <div class="press"><span>${c[0]} ${c[1]} 뉴스 · ${n.src}</span><span>${SCENARIO[r].name} ${i+1}/${SCENARIO[r].news.length}</span></div>
+      <h3>${n.title}</h3>
+      <div class="meta"><span class="chip">✍️ ${n.by}</span><span class="chip">🕒 ${n.time}</span><span class="chip url">🔗 ${n.url}</span></div>
+      ${n.attach?`<div class="attach">${n.attach}</div>`:""}
+      ${n.body.map(t=>`<p>${t}</p>`).join("")}
+      <div class="facts"><b>📌 기사 속 핵심 정보</b><ul>${n.facts.map(f=>`<li>${f}</li>`).join("")}</ul></div>
+    </div>
+    <div class="impact ${im.cls}">${im.t}</div>
+    <div class="judge">
+      <button class="jb real ${p==="real"?"sel":""}" data-v="real" ${ck||closed?"disabled":""}>✅ 진짜다</button>
+      <button class="jb fake ${p==="fake"?"sel":""}" data-v="fake" ${ck||closed?"disabled":""}>❌ 가짜다</button>
+      <button class="jb chk" id="chkBtn" ${ck||closed||S.tokens<=0?"disabled":""}>🔍 토큰으로 확인 (${S.tokens})</button>
+    </div>
+    ${ck?`<div class="verdict ${n.real?"real":"fake"}"><b>${n.real?"✅ 사실로 확인됨":"❌ 가짜뉴스로 확인됨"}</b> — ${n.why}</div>`:""}
+    <div style="display:flex;gap:8px;margin-top:12px">
+      ${i>0?`<button class="jb" style="flex:1" id="prevN">‹ 이전 기사</button>`:""}
+      ${i<SCENARIO[r].news.length-1?`<button class="jb" style="flex:1" id="nextN">다음 기사 ›</button>`:`<button class="jb" style="flex:1" id="doneN">목록으로</button>`}
+    </div>`;
+  $("nModal").classList.remove("hidden"); $("nSheet").scrollTop=0;
+  $("nClose").onclick=closeNews;
+  $("nSheet").querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{ S.picks[k]=b.dataset.v; render(); openNews(i); });
+  if($("chkBtn")) $("chkBtn").onclick=()=>{ if(S.tokens<=0)return; S.tokens--; S.checked[k]=true; S.picks[k]=n.real?"real":"fake"; render(); openNews(i); };
+  if($("prevN")) $("prevN").onclick=()=>openNews(i-1);
+  if($("nextN")) $("nextN").onclick=()=>openNews(i+1);
+  if($("doneN")) $("doneN").onclick=closeNews;
+}
+function closeNews(){ $("nModal").classList.add("hidden"); openKey=null; }
+$("nModal").onclick=e=>{ if(e.target.id==="nModal") closeNews(); };
+
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===t));
+  document.querySelectorAll(".sec").forEach(s=>s.classList.toggle("on",s.id==="sec-"+t.dataset.t));
+});
+
+function inputs(){ return {price:+$("price").value, mkt:+$("mkt").value, prod:Math.max(0,Math.floor(+$("prod").value||0)), rd:+$("rd").value, capex:$("capex").checked, fund:+$("fund").value}; }
+function fixedSpend(x){ return x.mkt*10000+x.rd*10000+(x.capex?CAPEX:0)+x.fund*10000; }
+function maxProd(x){ return Math.max(0,Math.min(S.cap, Math.floor((S.cash-fixedSpend(x))/SAFE_COST/50)*50)); }
 function update(){
-  const {price,mkt,prod}=inputs(), r=S.round, b=believed(r);
-  $("vPrice").textContent=num(price)+"원"; $("vMkt").textContent=mkt+"만 원";
-  const cap=maxProd(mkt); $("prodCap").textContent=`최대 ${num(cap)}개`;
-  const dem=demandFor(price,mkt,b.d), avail=prod+S.inv, uc=BASE_COST*b.c;
-  const scale=Math.max(dem,avail,1)*1.1;
-  $("bDem").style.width=(dem/scale*100)+"%"; $("nDem").textContent=num(dem)+"개";
-  $("bAvail").style.width=(avail/scale*100)+"%"; $("nAvail").textContent=num(avail)+"개";
+  const x=inputs(), r=S.round, b=believed(r);
+  $("fund").max=Math.max(0,Math.floor(S.cash/1000000)*100);
+  $("vPrice").textContent=num(x.price)+"원"; $("vMkt").textContent=x.mkt+"만 원";
+  $("vRd").textContent=x.rd+"만 원"+(x.rd?` (품질 +${x.rd/200})`:""); $("vFund").textContent=x.fund+"만 원";
+  $("capexOpt").classList.toggle("on",x.capex);
+  const cap=maxProd(x);
+  $("prodCap").textContent=`이번 분기 최대 ${num(cap)}개 (생산 능력 ${num(S.cap)}개)`;
+  $("capFill").style.width=Math.min(100,x.prod/S.cap*100)+"%";
+  const dem=demandFor(x.price,x.mkt,b.d,S.q), avail=x.prod+S.inv, uc=BASE_COST*b.c, sc=Math.max(dem,avail,1)*1.1;
+  $("bDem").style.width=(dem/sc*100)+"%"; $("nDem").textContent=num(dem)+"개";
+  $("bAvail").style.width=(avail/sc*100)+"%"; $("nAvail").textContent=num(avail)+"개";
   $("bAvail").style.background=avail<dem*0.9?"var(--warn)":(avail>dem*1.15?"var(--bad)":"var(--good)");
-  const spend=prod*uc+mkt*10000, sold=Math.min(dem,avail);
-  const profit=sold*price-spend-(avail-sold)*HOLD;
-  $("mSpend").textContent=man(spend);
-  $("mProfit").innerHTML=`<span class="${profit>=0?"pos":"neg"}">${man(profit)}</span>`;
-  let w="";
-  if(prod>cap) w="현금이 부족합니다. 생산량이나 마케팅비를 줄이세요.";
+  const sold=Math.min(dem,avail), rev=sold*x.price, op=x.prod*uc+x.mkt*10000+(avail-sold)*HOLD;
+  const inv=x.rd*10000+(x.capex?CAPEX:0), fundPL=x.fund*10000*b.ret, net=rev-op-inv+fundPL;
+  $("fRev").textContent=man(rev); $("fOp").textContent="−"+man(op); $("fInv").textContent=inv?"−"+man(inv):"0만 원";
+  $("fFund").innerHTML=`<span class="${fundPL>=0?"pos":"neg"}">${sman(fundPL)}</span>`;
+  $("fNet").innerHTML=`<span class="${net>=0?"pos":"neg"}">${sman(net)}</span>`;
+  const leftCash=S.cash-fixedSpend(x)-x.prod*SAFE_COST; $("fLeft").textContent=man(leftCash);
+  let w="", bad=false;
+  if(x.prod>cap){ w= x.prod>S.cap?`생산 능력(${num(S.cap)}개)을 넘었습니다. 생산라인 증설은 다음 분기부터 적용됩니다.`:"현금이 부족합니다. 생산량이나 투자 금액을 줄이세요."; bad=true; }
+  else if(cap<S.cap && cap+S.inv<dem*0.9 && x.prod>=cap-50) w="💸 현금이 부족해 더 생산할 수 없습니다. 펀드·R&D·증설 금액을 줄이면 생산을 늘릴 수 있습니다.";
   else if(avail>dem*1.15) w="⚠️ 예상 수요보다 많이 생산합니다. 남은 재고에 보관비가 듭니다.";
   else if(avail<dem*0.9) w="⚠️ 예상 수요보다 적게 생산합니다. 판매 기회를 놓칠 수 있습니다.";
-  $("warn").textContent=w; $("warn").style.color=prod>cap?"#b42318":"#8a5a00";
-  $("closeBtn").disabled=prod>cap||closed;
+  $("warn").textContent=w; $("warn").style.color=bad?"#b42318":"#8a5a00";
+  $("closeBtn").disabled=bad||closed||locked;
 }
 $("fitBtn").onclick=()=>{
-  const {price,mkt}=inputs(); const dem=demandFor(price,mkt,believed(S.round).d);
-  const need=Math.max(0,Math.round((dem-S.inv)/50)*50);
-  $("prod").value=Math.min(need,maxProd(mkt)); update();
+  const x=inputs(), dem=demandFor(x.price,x.mkt,believed(S.round).d,S.q);
+  $("prod").value=Math.min(Math.max(0,Math.round((dem-S.inv)/50)*50),maxProd(x)); update();
 };
 document.querySelectorAll(".stepper button").forEach(b=>b.onclick=()=>{ $("prod").value=Math.max(0,(+$("prod").value||0)+(+b.dataset.d)); update(); });
-["price","mkt","prod"].forEach(id=>$(id).addEventListener("input",update));
+["price","mkt","prod","rd","fund"].forEach(id=>$(id).addEventListener("input",update));
+$("capex").addEventListener("change",update);
 
 $("closeBtn").onclick=()=>{
-  const r=S.round, sc=SCENARIO[r], {price,mkt,prod}=inputs();
-  if(prod>maxProd(mkt)) return;
+  const r=S.round, sc=SCENARIO[r], x=inputs();
+  if(locked||x.prod>maxProd(x)) return;
   const a=actual(r), uc=Math.round(BASE_COST*a.c);
-  const demand=demandFor(price,mkt,a.d), avail=S.inv+prod, sold=Math.min(demand,avail), left=avail-sold;
-  const revenue=sold*price, cost=prod*uc+mkt*10000+left*HOLD, profit=revenue-cost;
-  let jd=0, ok=0, ng=0;
-  const rows=sc.news.map((n,i)=>{
-    const p=S.picks[r+"-"+i]; let mark="–";
-    if(p){ if((p==="real")===n.real){jd+=JPT;ok++;mark="⭕";} else {jd-=JPT;ng++;mark="❌";} }
-    return {n,p,mark};
-  });
-  S.cash+=profit; S.inv=left; S.judge+=jd;
-  S.hist.push({name:sc.name,price,mkt,prod,demand,sold,left,profit,ok,ng,cash:S.cash});
-  closed=true; renderSteps(); renderTop(); update();
+  const demand=demandFor(x.price,x.mkt,a.d,S.q), avail=S.inv+x.prod, sold=Math.min(demand,avail), leftInv=avail-sold;
+  const revenue=sold*x.price, opCost=x.prod*uc+x.mkt*10000+leftInv*HOLD, invCost=x.rd*10000+(x.capex?CAPEX:0);
+  const fundPL=Math.round(x.fund*10000*a.ret), opProfit=revenue-opCost, net=opProfit-invCost+fundPL;
+  let jd=0,ok=0,ng=0;
+  const rows=sc.news.map((n,i)=>{ const p=S.picks[r+"-"+i]; let m="–"; if(p){ if((p==="real")===n.real){jd+=JPT;ok++;m="⭕";}else{jd-=JPT;ng++;m="❌";} } return {n,p,m}; });
+  const qGain=x.rd/200, capGain=x.capex?CAPEX_ADD:0;
+  S.cash+=net; S.inv=leftInv; S.judge+=jd; S.q+=qGain; S.cap+=capGain;
+  S.hist.push({name:sc.name,price:x.price,prod:x.prod,demand,sold,opProfit,invCost,fundPL,net,ok,ng,cash:S.cash});
+  closed=true; clearInterval(timerId); renderSteps(); renderTop(); update();
   const last=r===SCENARIO.length-1;
-  $("sheet").innerHTML=`
-    <h2>${sc.name} 결과 · 영업이익</h2>
-    <div class="profit ${profit>=0?"pos":"neg"}">${profit>=0?"+":""}${man(profit)}</div>
+  $("rSheet").innerHTML=`
+    <div style="font-size:14px;color:var(--muted);font-weight:700">${sc.name} 결과 · 순현금 변화</div>
+    <div class="profit ${net>=0?"pos":"neg"}">${sman(net)}</div>
     <div class="tiles">
       <div class="tile"><div class="lb">실제 시장 수요</div><div class="v">${num(demand)}개</div></div>
-      <div class="tile"><div class="lb">판매량</div><div class="v">${num(sold)}개</div></div>
-      <div class="tile"><div class="lb">남은 재고</div><div class="v ${left>200?"neg":""}">${num(left)}개</div></div>
+      <div class="tile"><div class="lb">판매량 / 남은 재고</div><div class="v">${num(sold)} / <span class="${leftInv>200?"neg":""}">${num(leftInv)}</span></div></div>
       <div class="tile"><div class="lb">매출</div><div class="v">${man(revenue)}</div></div>
-      <div class="tile"><div class="lb">총비용 (원가 ${num(uc)}원/개)</div><div class="v">${man(cost)}</div></div>
-      <div class="tile"><div class="lb">뉴스 판별 (⭕${ok} ❌${ng})</div><div class="v ${jd>=0?"pos":"neg"}">${jd>=0?"+":""}${man(jd)}</div></div>
+      <div class="tile"><div class="lb">영업이익 (원가 ${num(uc)}원/개)</div><div class="v ${opProfit>=0?"pos":"neg"}">${sman(opProfit)}</div></div>
+      <div class="tile"><div class="lb">투자 지출 (R&D·증설)</div><div class="v">${invCost?"−"+man(invCost):"0"}</div></div>
+      <div class="tile"><div class="lb">펀드 손익 (수익률 ${a.ret>=0?"+":""}${Math.round(a.ret*100)}%)</div><div class="v ${fundPL>=0?"pos":"neg"}">${sman(fundPL)}</div></div>
+      <div class="tile"><div class="lb">뉴스 판별 (⭕${ok} ❌${ng})</div><div class="v ${jd>=0?"pos":"neg"}">${sman(jd)}</div></div>
+      ${qGain?`<div class="tile"><div class="lb">다음 분기 품질 지수</div><div class="v">${S.q} (+${S.q*4}% 수요)</div></div>`:""}
+      ${capGain?`<div class="tile"><div class="lb">다음 분기 생산 능력</div><div class="v">${num(S.cap)}개</div></div>`:""}
     </div>
-    <div class="reveal"><b style="font-size:14px">뉴스 진위 공개</b>
-      ${rows.map(x=>`<div class="rv"><span class="badge ${x.n.real?"real":"fake"}">${x.n.real?"진짜":"가짜"}</span>
-        <div><b>${x.n.title}</b><div class="why">${x.n.why}</div><div class="why">내 판정: ${x.p?(x.p==="real"?"진짜":"가짜"):"미판정"}</div></div>
-        <span class="ox">${x.mark}</span></div>`).join("")}
+    <div style="margin-top:14px"><b style="font-size:14px">뉴스 진위 공개</b>
+      ${rows.map(z=>`<div class="rv"><span class="badge ${z.n.real?"real":"fake"}">${z.n.real?"진짜":"가짜"}</span>
+        <div><b>${z.n.title}</b><div class="why">${z.n.why}</div><div class="why">내 판정: ${z.p?(z.p==="real"?"진짜":"가짜"):"미판정"}</div></div>
+        <span class="ox">${z.m}</span></div>`).join("")}
     </div>
     <button class="go" id="nextBtn">${last?"🏁 최종 결과 보기":"다음 분기로 →"}</button>`;
-  $("modal").classList.remove("hidden"); $("sheet").scrollTop=0;
-  $("nextBtn").onclick=()=>{
-    $("modal").classList.add("hidden");
-    if(last) return final();
-    S.round++; render(); window.scrollTo({top:0,behavior:"smooth"});
-  };
+  $("rModal").classList.remove("hidden"); $("rSheet").scrollTop=0;
+  $("nextBtn").onclick=()=>{ $("rModal").classList.add("hidden"); if(last) return final(); S.round++; startRound(); window.scrollTo({top:0,behavior:"smooth"}); };
 };
 
 function chart(){
   const pts=[START_CASH,...S.hist.map(h=>h.cash)], W=560,H=200,P=36;
-  const max=Math.max(...pts)*1.1, min=Math.min(0,...pts);
-  const x=i=>P+i*(W-P*2)/(pts.length-1), y=v=>H-P+(-(v-min)/(max-min))*(H-P*2);
+  const max=Math.max(...pts)*1.12, min=Math.min(0,...pts);
+  const x=i=>P+i*(W-P*2)/(pts.length-1), y=v=>H-P-(v-min)/(max-min)*(H-P*2);
   const path=pts.map((v,i)=>`${i?"L":"M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
-  const labels=["시작",...S.hist.map(h=>h.name)];
+  const lab=["시작",...S.hist.map(h=>h.name)];
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="분기별 보유 현금 추이">
     <line x1="${P}" x2="${W-P}" y1="${y(min)}" y2="${y(min)}" stroke="#e4e7ec"/>
     <path d="${path} L${x(pts.length-1)},${y(min)} L${x(0)},${y(min)} Z" fill="#2f5bea" opacity=".08"/>
     <path d="${path}" fill="none" stroke="#2f5bea" stroke-width="3" stroke-linejoin="round"/>
     ${pts.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="4.5" fill="#fff" stroke="#2f5bea" stroke-width="2.5"/>
       <text x="${x(i)}" y="${y(v)-10}" text-anchor="middle" font-size="11" fill="#344054" font-weight="700">${Math.round(v/10000).toLocaleString()}만</text>
-      <text x="${x(i)}" y="${H-12}" text-anchor="middle" font-size="11" fill="#667085">${labels[i]}</text>`).join("")}
+      <text x="${x(i)}" y="${H-12}" text-anchor="middle" font-size="11" fill="#667085">${lab[i]}</text>`).join("")}
   </svg>`;
 }
-
 function final(){
   const invVal=S.inv*BASE_COST*0.5, company=S.cash+invVal, total=company+S.judge;
   const ok=S.hist.reduce((a,h)=>a+h.ok,0), ng=S.hist.reduce((a,h)=>a+h.ng,0), all=SCENARIO.reduce((a,s)=>a+s.news.length,0);
-  const grade=total>=130000000?"S":total>=120000000?"A":total>=105000000?"B":"C";
-  $("timeline").innerHTML=SCENARIO.map((s,i)=>`<div class="q done">${s.name}<small>${S.hist[i].profit>=0?"+":""}${man(S.hist[i].profit)}</small></div>`).join("");
+  const grade=total>=GRADE.S?"S":total>=GRADE.A?"A":total>=GRADE.B?"B":"C";
+  $("timeline").innerHTML=SCENARIO.map((s,i)=>`<div class="q done">${s.name}<small>${sman(S.hist[i].net)}</small></div>`).join("");
   $("app").innerHTML=`
-    <div class="final" style="margin-top:16px">
+    <div class="final">
       <section class="panel">
         <h2>🏁 최종 점수</h2>
         <div class="grade">${grade}</div>
         <div class="profit pos" style="font-size:32px">${man(total)}</div>
         <div class="tiles" style="grid-template-columns:1fr 1fr">
-          <div class="tile"><div class="lb">기업가치 (현금+재고)</div><div class="v">${man(company)}</div></div>
-          <div class="tile"><div class="lb">뉴스 판별 점수</div><div class="v ${S.judge>=0?"pos":"neg"}">${man(S.judge)}</div></div>
-          <div class="tile"><div class="lb">판별 정답 / 오답</div><div class="v">⭕${ok} · ❌${ng}</div></div>
-          <div class="tile"><div class="lb">미판정</div><div class="v">${all-ok-ng}건</div></div>
+          <div class="tile"><div class="lb">기업가치 (현금 + 재고)</div><div class="v">${man(company)}</div></div>
+          <div class="tile"><div class="lb">뉴스 판별 점수</div><div class="v ${S.judge>=0?"pos":"neg"}">${sman(S.judge)}</div></div>
+          <div class="tile"><div class="lb">판별 정답 / 오답 / 미판정</div><div class="v">⭕${ok} ❌${ng} –${all-ok-ng}</div></div>
+          <div class="tile"><div class="lb">최종 생산 능력 · 품질 지수</div><div class="v">${num(S.cap)}개 · ${S.q}</div></div>
         </div>
-        <p class="note">실제 대회에서는 모든 팀이 같은 시나리오로 경쟁하고, 최종 점수로 순위를 매깁니다. 등급(S~C)은 데모용 기준입니다.</p>
+        <p class="hint" style="margin-top:10px">실제 대회에서는 모든 팀이 같은 시나리오로 경쟁하고 최종 점수로 순위를 매깁니다. 등급(S~C)은 데모용 기준입니다.</p>
         <button class="go" onclick="location.reload()">다시 하기</button>
       </section>
       <section class="panel">
         <h2>📈 분기별 보유 현금</h2>
         ${chart()}
         <table style="margin-top:10px">
-          <tr><th>분기</th><th>가격</th><th>생산</th><th>수요</th><th>판매</th><th>영업이익</th><th>판별</th></tr>
-          ${S.hist.map(h=>`<tr><td>${h.name}</td><td>${num(h.price)}</td><td>${num(h.prod)}</td><td>${num(h.demand)}</td><td>${num(h.sold)}</td><td class="${h.profit>=0?"pos":"neg"}">${man(h.profit)}</td><td>⭕${h.ok} ❌${h.ng}</td></tr>`).join("")}
+          <tr><th>분기</th><th>가격</th><th>생산</th><th>수요</th><th>판매</th><th>영업이익</th><th>투자</th><th>펀드</th><th>판별</th></tr>
+          ${S.hist.map(h=>`<tr><td>${h.name}</td><td>${num(h.price)}</td><td>${num(h.prod)}</td><td>${num(h.demand)}</td><td>${num(h.sold)}</td><td class="${h.opProfit>=0?"pos":"neg"}">${man(h.opProfit)}</td><td>${h.invCost?"−"+man(h.invCost):"0"}</td><td class="${h.fundPL>=0?"pos":"neg"}">${sman(h.fundPL)}</td><td>⭕${h.ok}❌${h.ng}</td></tr>`).join("")}
         </table>
       </section>
     </div>`;
   window.scrollTo({top:0,behavior:"smooth"});
 }
-
+const GRADE={S:130000000,A:120000000,B:115000000};
 reset();
 </script>
 </body>
